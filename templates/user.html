@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+
+  <script src="/static/js/security.js?v=5"></script>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <meta name="robots" content="noindex, nofollow" />
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <meta name="referrer" content="no-referrer" />
+
+  <title>Token • Minato Tool</title>
+
+  <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+
+  <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+
+    :root {
+
+      --bg: #020617;
+
+      --surface: rgba(15, 23, 42, 0.6);
+
+      --surface-hover: rgba(30, 41, 59, 0.9);
+
+      --primary: #6366f1;
+
+      --primary-glow: rgba(99, 102, 241, 0.4);
+
+      --secondary: #10b981;
+
+      --danger: #ef4444;
+
+      --warning: #f59e0b;
+
+      --txt: #f8fafc;
+
+      --txt-mu: #94a3b8;
+
+      --mu: #94a3b8;
+
+      --border: rgba(255, 255, 255, 0.06);
+
+      --border-bright: rgba(255, 255, 255, 0.12);
+
+      --glass: blur(16px);
+
+      --r-xl: 32px;
+
+      --r-lg: 24px;
+
+      --r-md: 16px;
+
+      --r-sm: 12px;
+
+      --transit: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; outline:none; }
+
+    body {
+
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+      background: var(--bg); color: var(--txt);
+
+      min-height: 100vh; overflow-x: hidden;
+
+      line-height: 1.4; -webkit-font-smoothing: antialiased;
+
+    }
+
+    /* PREMIUM MESH BACKGROUND */
+
+    .mesh { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+
+    .blob {
+
+      position: absolute; width: min(80vw, 800px); height: min(80vw, 800px);
+
+      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 60%); border-radius: 50%; opacity: 0.15;
+
+      animation: move 30s infinite alternate;
+
+    }
+
+    .blob:nth-child(2) { background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, transparent 60%); right: -10%; top: 20%; animation-delay: -5s; }
+
+    .blob:nth-child(3) { background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, transparent 60%); left: 10%; bottom: -10%; animation-delay: -10s; }
+
+    @keyframes move { from { transform: translate(-10%, -10%) scale(1); } to { transform: translate(10%, 10%) scale(1.1); } }
+
+    .app-container { display: flex; min-height: 100vh; }
+
+    /* MAIN CONTENT AREA */
+
+    main { flex: 1; padding: 40px; max-width: 1400px; margin: 0 auto; width: 100%; transition: var(--transit); }
+
+  </style>
+
+  <link rel="stylesheet" href="/static/css/sidebar.css?v=5">
+
+  <style>
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 32px; }
+
+    .stat-box {
+
+      background: var(--surface); backdrop-filter: var(--glass);
+
+      border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px;
+
+      display: flex; flex-direction: column; gap: 4px; border-bottom: 2px solid transparent;
+
+      transition: var(--transit);
+
+    }
+
+    .stat-box:hover { transform: translateY(-4px); border-bottom-color: var(--primary); background: var(--surface-hover); }
+
+    .stat-val { font-size: 28px; font-weight: 900; color: #fff; letter-spacing: -1px; }
+
+    .stat-label { font-size: 11px; font-weight: 700; color: var(--txt-mu); text-transform: uppercase; letter-spacing: 1px; }
+
+    .toolbar {
+
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+
+      background: var(--surface); padding: 12px 24px; border-radius: var(--r-lg);
+
+      border: 1px solid var(--border); backdrop-filter: var(--glass);
+
+    }
+
+    /* TOKEN CARDS - SUPER COMPACT & VIP */
+
+    .token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+
+    .t-card {
+
+      background: var(--surface); backdrop-filter: var(--glass);
+
+      border: 1px solid var(--border); border-radius: var(--r-lg);
+
+      padding: 18px; transition: var(--transit); position: relative;
+
+      overflow: hidden; display: flex; flex-direction: column; gap: 12px;
+
+    }
+
+    .t-card:hover { border-color: var(--border-bright); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+
+    .t-card::before {
+
+      content: ''; position: absolute; inset: 0;
+
+      background: linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.02) 100%);
+
+      pointer-events: none;
+
+    }
+
+    .t-header { display: flex; align-items: center; gap: 14px; }
+
+    .t-avatar-wrp { position: relative; flex-shrink: 0; }
+
+    .t-avatar { width: 52px; height: 52px; border-radius: 16px; background-size: cover; border: 2px solid var(--border); }
+
+    .t-status-dot {
+
+      position: absolute; bottom: -2px; right: -2px; width: 14px; height: 14px;
+
+      border-radius: 50%; border: 3px solid #0f0f14;
+
+      background: var(--warning); /* Default: pending */
+
+    }
+
+    .t-status-dot.online { background: #23a55a; box-shadow: 0 0 10px #23a55a; }
+
+    .t-status-dot.dnd { background: #f23f43; box-shadow: 0 0 10px #f23f43; }
+
+    .t-status-dot.idle { background: #f0b232; box-shadow: 0 0 10px #f0b232; }
+
+    .t-status-dot.invisible, .t-status-dot.offline { background: #80848e; }
+
+    .t-status-dot.dead { background: var(--danger); box-shadow: 0 0 10px var(--danger); }
+
+    .t-status-dot.live { background: #23a55a; } /* Legacy support */
+
+    .t-info { flex: 1; min-width: 0; }
+
+    .t-name { font-weight: 800; font-size: 15px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .t-id { font-size: 11px; color: var(--txt-mu); font-family: 'JetBrains Mono', monospace; opacity: 0.7; }
+
+    .t-bio {
+
+      font-size: 12px; color: var(--txt-mu); background: rgba(0,0,0,0.2);
+
+      padding: 10px 14px; border-radius: 10px; border-left: 3px solid var(--primary);
+
+      min-height: 48px; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+
+    }
+
+    .t-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .t-meta-item {
+
+      background: rgba(255,255,255,0.03); padding: 6px 10px; border-radius: 8px;
+
+      font-size: 10px; font-weight: 600; color: var(--txt-mu);
+
+      display: flex; justify-content: space-between; align-items: center;
+
+    }
+
+    .t-meta-item span:last-child { color: #fff; }
+
+    .t-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+
+    /* BUTTONS VIP */
+
+    .btn {
+
+      border: none; border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 700;
+
+      cursor: pointer; transition: var(--transit); display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+
+      color: #fff; font-family: inherit;
+
+    }
+
+    .btn-p { background: linear-gradient(135deg, var(--primary), #6366f1); box-shadow: 0 4px 15px var(--primary-glow); }
+
+    .btn-p:hover { transform: scale(1.02); filter: brightness(1.1); }
+
+    .btn-o { background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+
+    .btn-o:hover { background: rgba(255,255,255,0.1); border-color: var(--border-bright); }
+
+    .btn-d { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); }
+
+    .btn-d:hover { background: var(--danger); color: #fff; }
+
+    .btn-s { padding: 6px 12px; font-size: 11px; border-radius: 8px; }
+
+    /* MODAL VIP */
+
+    .modal {
+
+      position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.8);
+
+      backdrop-filter: blur(8px); display: grid; place-items: center;
+
+      opacity: 0; visibility: hidden; transition: var(--transit); padding: 20px;
+
+    }
+
+    .modal.active { opacity: 1; visibility: visible; }
+
+    .modal-card {
+
+      background: #0d0d12; border: 1px solid var(--border-bright); border-radius: var(--r-xl);
+
+      padding: 32px; width: 100%; max-width: 520px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+
+      transform: translateY(20px); transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    }
+
+    .modal.active .modal-card { transform: translateY(0); }
+
+    .input {
+
+      width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+
+      color: #fff; padding: 12px 16px; border-radius: var(--r-md); font-size: 14px;
+
+      transition: var(--transit);
+
+    }
+
+    .input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-glow); }
+
+    /* TOAST */
+
+    #toast {
+
+      position: fixed; bottom: 30px; right: 30px; padding: 14px 24px;
+
+      border-radius: 16px; background: #fff; color: #000; font-weight: 700;
+
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 3000;
+
+      transform: translateY(100px); transition: var(--transit);
+
+    }
+
+    #toast.show { transform: translateY(0); }
+
+    #toast.error { background: var(--danger); color: #fff; }
+
+    #toast.success { background: var(--secondary); color: #fff; }
+
+    @media (max-width: 1024px) { 
+
+      main { padding: 80px 16px 120px; }
+
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+
+      .toolbar { flex-direction: column; gap: 16px; align-items: stretch; }
+
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+
+    ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 10px; }
+
+  </style>
+
+</head>
+
+<body>
+
+  <noscript>
+
+    <div id="noscript-gate" style="position:fixed;inset:0;background:#05070a;color:#fff;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-align:center;padding:20px;">
+
+      <h1 style="font-size:32px;margin-bottom:16px;">Vui lòng bật JavaScript</h1>
+
+      <p style="color:#9ca3af;max-width:400px;line-height:1.5;">Hệ thống yêu cầu JavaScript để hoạt động. Vui lòng kiểm tra lại trình duyệt và tải lại trang.</p>
+
+    </div>
+
+  </noscript>
+
+  <div class="mesh">
+
+    <div class="blob"></div>
+
+    <div class="blob"></div>
+
+    <div class="blob"></div>
+
+  </div>
+
+  <div class="app-container">
+
+    <div id="sidebar-container"></div>
+
+    <main>
+
+      <div class="stats-grid">
+
+        <div class="stat-box">
+
+          <span class="stat-label">Total Tokens</span>
+
+          <span class="stat-val" id="statTotal">0</span>
+
+        </div>
+
+        <div class="stat-box">
+
+          <span class="stat-label">Live Accounts</span>
+
+          <span class="stat-val" id="statLive" style="color:var(--secondary)">0</span>
+
+        </div>
+
+        <div class="stat-box">
+
+          <span class="stat-label">Inactive</span>
+
+          <span class="stat-val" id="statDead" style="color:var(--danger)">0</span>
+
+        </div>
+
+        <div class="stat-box">
+
+          <span class="stat-label">Daily Limit</span>
+
+          <span class="stat-val" id="statTasks">0/0</span>
+
+        </div>
+
+      </div>
+
+      <div class="toolbar">
+
+        <h2 style="font-weight:900; font-size:20px;">Token Management</h2>
+
+        <div style="display:flex; gap:10px;">
+
+          <button class="btn btn-o" onclick="loadTokens()"><i class="fa-solid fa-rotate"></i></button>
+
+          <button class="btn btn-p" onclick="openAddModal()"><i class="fa-solid fa-plus-circle"></i> ADD TOKENS</button>
+
+        </div>
+
+      </div>
+
+      <div id="tokenGrid" class="token-grid">
+
+      </div>
+
+    </main>
+
+  </div>
+
+  </div>
+
+  <div id="addModal" class="modal" onclick="if(event.target===this)closeAddModal()">
+
+    <div class="modal-card">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+
+        <h2 style="font-size:22px;font-weight:900">📥 Inject Tokens</h2>
+
+        <button class="btn btn-o" style="padding:8px" onclick="closeAddModal()">✕</button>
+
+      </div>
+
+      <div style="display:grid;gap:20px">
+
+        <div>
+
+          <label style="font-size:11px;font-weight:800;color:var(--txt-mu);margin-bottom:8px;display:block;text-transform:uppercase">Format: One token per line</label>
+
+          <textarea id="addTokensInput" class="input" style="height:160px;font-family:monospace;background:rgba(0,0,0,0.4)" placeholder="OTk...&#10;MTM..."></textarea>
+
+        </div>
+
+        <div id="addLimitInfo" style="font-size:12px;color:var(--txt-mu);background:rgba(255,255,255,0.03);padding:12px;border-radius:12px;border:1px solid var(--border)"></div>
+
+        <div style="display:flex;gap:12px">
+
+          <button class="btn btn-p" style="flex:1" id="btnAddSubmit" onclick="submitTokens()">INJECT NOW</button>
+
+          <button class="btn btn-o" onclick="closeAddModal()">CANCEL</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="editModal" class="modal" onclick="if(event.target===this)closeEditModal()">
+
+    <div class="modal-card" style="max-width:560px">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+
+        <h2 style="font-size:22px;font-weight:900">✨ VIP Profile Sync</h2>
+
+        <button class="btn btn-o" style="padding:8px" onclick="closeEditModal()">✕</button>
+
+      </div>
+
+      <input type="hidden" id="editTokenValue" />
+
+      <input type="hidden" id="editTokenId" />
+
+      <div style="display:flex;align-items:center;gap:20px;padding:24px;background:rgba(255,255,255,0.03);border-radius:20px;margin-bottom:24px;border:1px solid var(--border)">
+
+        <div style="position:relative">
+
+          <img id="editAvtPreview" src="" style="width:72px;height:72px;border-radius:20px;object-fit:cover;border:3px solid var(--primary)" />
+
+          <label for="editAvatar" style="position:absolute;bottom:-8px;right:-8px;background:var(--primary);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:3px solid #0d0d12;box-shadow:0 4px 10px rgba(0,0,0,0.5)">
+
+            <i class="fa-solid fa-camera" style="font-size:14px"></i>
+
+          </label>
+
+          <input type="file" id="editAvatar" style="display:none" accept="image/png,image/jpeg,image/gif" onchange="previewAvt(this)" />
+
+        </div>
+
+        <div>
+
+          <div id="editCurrentName" style="font-weight:900;font-size:20px;letter-spacing:-0.5px">---</div>
+
+          <div style="color:var(--txt-mu);font-size:12px">Synchronizing Discord identity...</div>
+
+        </div>
+
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+
+        <div>
+
+          <label style="font-size:10px;font-weight:800;color:var(--txt-mu);margin-bottom:8px;display:block;text-transform:uppercase">Global Name</label>
+
+          <input type="text" id="editGlobalName" class="input" placeholder="Display name..." />
+
+        </div>
+
+        <div>
+
+          <label style="font-size:10px;font-weight:800;color:var(--txt-mu);margin-bottom:8px;display:block;text-transform:uppercase">Presence</label>
+
+          <select id="editStatus" class="input" style="background-color:#000">
+
+            <option value="online">🟢 Online</option>
+
+            <option value="idle">🌙 Idle</option>
+
+            <option value="dnd">⛔ DND</option>
+
+            <option value="invisible">👻 Invisible</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <div style="margin-bottom:16px">
+
+        <label style="font-size:10px;font-weight:800;color:var(--txt-mu);margin-bottom:8px;display:block;text-transform:uppercase">Bio / About Me</label>
+
+        <textarea id="editBio" class="input" style="height:90px" placeholder="Tell your story..."></textarea>
+
+      </div>
+
+      <div style="margin-bottom:24px">
+
+        <label style="font-size:10px;font-weight:800;color:var(--txt-mu);margin-bottom:8px;display:block;text-transform:uppercase">Custom Status</label>
+
+        <div style="position:relative">
+
+           <i class="fa-regular fa-face-smile" style="position:absolute;left:14px;top:13px;color:var(--txt-mu)"></i>
+
+           <input type="text" id="editCustomStatus" class="input" style="padding-left:44px" placeholder="What's happening?" />
+
+        </div>
+
+      </div>
+
+      <div style="display:flex;gap:12px">
+
+        <button class="btn btn-p" style="flex:1" id="btnEditSubmit" onclick="saveProfile()">PUBLISH CHANGES</button>
+
+        <button class="btn btn-o" id="btnRefreshToken" onclick="refreshToken()">SYNC</button>
+
+        <button class="btn btn-o" onclick="closeEditModal()">EXIT</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+
+    const API = window.location.origin;
+
+    let currentTokens = [];
+
+    let currentStats = {};
+
+    const session_token = localStorage.getItem('session_token');
+
+    const $ = id => document.getElementById(id);
+
+    if (!session_token) window.location.href = '/';
+
+    async function checkAuth() {
+
+      try {
+
+        const res = await fetch(`${API}/auth/me`, { headers: { 'X-Session-Token': session_token } });
+
+        if (!res.ok) { localStorage.removeItem('session_token'); window.location.href = '/'; return; }
+
+        const data = await res.json();
+
+        $('navUsername').textContent = data.username;
+
+        $('navTier').textContent = (data.tier || 'FREE').toUpperCase();
+
+      } catch (e) { console.error('Auth error', e); }
+
+    }
+
+    function showToast(msg, type = 'success') {
+
+      const t = $('toast');
+
+      t.textContent = msg;
+
+      t.className = `show ${type}`;
+
+      setTimeout(() => t.classList.remove('show'), 3500);
+
+    }
+
+    async function copyText(text) {
+
+      try {
+
+        await navigator.clipboard.writeText(text);
+
+        showToast('📋 Copied to clipboard!');
+
+      } catch { showToast('âŒ Copy failed', 'error'); }
+
+    }
+
+    function previewAvt(input) {
+
+      if (input.files && input.files[0]) {
+
+        const reader = new FileReader();
+
+        reader.onload = e => $('editAvtPreview').src = e.target.result;
+
+        reader.readAsDataURL(input.files[0]);
+
+      }
+
+    }
+
+    async function loadTokens() {
+
+      try {
+
+        const res = await fetch(`${API}/user/tokens`, { headers: { 'X-Session-Token': session_token } });
+
+        if (!res.ok) { if (res.status === 401) { location.href = '/'; return; } throw new Error(); }
+
+        const data = await res.json();
+
+        currentTokens = data.tokens || [];
+
+        currentStats = data.stats || {};
+
+        renderStats();
+
+        renderTokens();
+
+      } catch (e) {
+
+        $('tokenGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:100px;color:var(--txt-mu)"><i class="fa-solid fa-circle-exclamation" style="font-size:40px;margin-bottom:20px"></i><p>Failed to sync tokens. Please refresh.</p></div>`;
+
+      }
+
+    }
+
+    function renderStats() {
+
+      const s = currentStats || {};
+
+      $('statTotal').textContent = s.token_count || 0;
+
+      $('statLive').textContent = (currentTokens || []).filter(t => t.status === 'live').length;
+
+      $('statDead').textContent = (currentTokens || []).filter(t => t.status === 'dead').length;
+
+      $('statTasks').textContent = `${s.tasks_today || 0}/${s.max_tasks || 0}`;
+
+    }
+
+    const tokensCache = new Map();
+
+    function renderTokens() {
+
+      const grid = document.getElementById('tokenGrid');
+
+      if (!grid) return;
+
+      if (!currentTokens.length) {
+
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:100px;color:var(--txt-mu);background:var(--surface);border-radius:24px;border:1px dashed var(--border-bright)"><i class="fa-solid fa-ghost" style="font-size:48px;margin-bottom:20px;opacity:0.3"></i><p>No VIP tokens found. Inject some to begin.</p></div>`;
+
+        tokensCache.clear();
+
+        return;
+
+      }
+
+      // Remove tokens no longer in the list
+
+      for (const [id, _] of tokensCache) {
+
+        if (!currentTokens.some(t => t.id === id)) {
+
+          const el = document.getElementById(`token-card-${id}`);
+
+          if (el) el.remove();
+
+          tokensCache.delete(id);
+
+        }
+
+      }
+
+      // Clear the "No VIP tokens found" message if it's present and we now have tokens
+
+      const emptyState = grid.querySelector('.fa-ghost')?.parentElement;
+
+      if (emptyState && currentTokens.length > 0) {
+
+        emptyState.remove();
+
+      }
+
+      currentTokens.forEach(t => {
+
+        const id = t.id;
+
+        const cached = tokensCache.get(id);
+
+        const tokenData = JSON.stringify(t);
+
+        if (!cached) {
+
+          const avt = t.avatar_url || 'https://cdn.discordapp.com/embed/avatars/0.png';
+
+          const name = (t.global_name || t.user_name || 'Validating...').substring(0, 25);
+
+          const card = document.createElement('div');
+
+          card.className = 't-card';
+
+          card.id = `token-card-${id}`;
+
+          card.innerHTML = `
+
+            <div class="t-header">
+
+              <div class="t-avatar-wrp">
+
+                <div class="t-avatar" style="background-image:url('${escAttr(avt)}')"></div>
+
+                <div class="t-status-dot ${t.status === 'live' ? (t.presence_status || 'online') : (t.status || 'pending')}"></div>
+
+              </div>
+
+              <div class="t-info">
+
+                <div class="t-name">${escHtml(name)}</div>
+
+                <div class="t-id">${t.user_id || 'Waiting...'}</div>
+
+              </div>
+
+              <button class="btn btn-o btn-s" onclick="refreshTokenById(${id}, this.querySelector('i'))"><i class="fa-solid fa-rotate"></i></button>
+
+            </div>
+
+            <div class="t-bio" id="bio-${id}">${escHtml(t.bio || 'No status bio provided.')}</div>
+
+            <div class="t-meta">
+
+              <div class="t-meta-item"><span>Status</span><span style="color:var(--primary);text-transform:uppercase" class="status-txt">${t.status || '???'}</span></div>
+
+              <div class="t-meta-item"><span>Check</span><span class="check-txt">${t.last_check ? t.last_check.split(' ')[0] : 'Never'}</span></div>
+
+            </div>
+
+            <div class="t-actions">
+
+              <button class="btn btn-p btn-s" onclick="copyText('${escAttr(t.token)}')"><i class="fa-solid fa-copy"></i> COPY</button>
+
+              <button class="btn btn-o btn-s" onclick="openEditModal(${id}, '${escAttr(t.token)}', '${escAttr(name)}', '${escAttr(avt)}', '${t.presence_status || 'online'}')"><i class="fa-solid fa-pen-nib"></i> EDIT</button>
+
+              <button class="btn btn-d btn-s" style="padding:6px 10px" onclick="deleteToken(${id})"><i class="fa-solid fa-trash-can"></i></button>
+
+            </div>
+
+          `;
+
+          grid.appendChild(card);
+
+          tokensCache.set(id, tokenData);
+
+        } else if (cached !== tokenData) {
+
+          const card = document.getElementById(`token-card-${id}`);
+
+          if (card) {
+
+            const name = (t.global_name || t.user_name || 'Validating...').substring(0, 25);
+
+            card.querySelector('.t-name').textContent = name;
+
+            card.querySelector('.t-id').textContent = t.user_id || 'Waiting...';
+
+            card.querySelector('.t-bio').textContent = t.bio || 'No status bio provided.';
+
+            card.querySelector('.status-txt').textContent = t.status || '???';
+
+            card.querySelector('.check-txt').textContent = t.last_check ? t.last_check.split(' ')[0] : 'Never';
+
+            const dot = card.querySelector('.t-status-dot');
+
+            dot.className = `t-status-dot ${t.status === 'live' ? (t.presence_status || 'online') : (t.status || 'pending')}`;
+
+            tokensCache.set(id, tokenData);
+
+          }
+
+        }
+
+      });
+
+    }
+
+    function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    function escAttr(s) { return String(s||'').replace(/'/g, "\\'"); }
+
+    function openAddModal() { 
+
+      $('addLimitInfo').textContent = `Tier Limit: ${currentStats.max_tokens || 0} Slots · Used: ${currentStats.token_count || 0}`;
+
+      $('addTokensInput').value = '';
+
+      $('addModal').classList.add('active'); 
+
+    }
+
+    function closeAddModal() { $('addModal').classList.remove('active'); }
+
+    async function submitTokens() {
+
+      const val = $('addTokensInput').value.trim();
+
+      if (!val) return;
+
+      const btn = $('btnAddSubmit');
+
+      btn.textContent = 'INJECTING...'; btn.disabled = true;
+
+      try {
+
+        const fd = new FormData(); fd.append('tokens_text', val);
+
+        const res = await fetch(`${API}/user/tokens/add`, { method: 'POST', headers: { 'X-Session-Token': session_token }, body: fd });
+
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.detail);
+
+        showToast(`✅ Successfully injected ${data.added} VIP tokens!`);
+
+        closeAddModal(); setTimeout(loadTokens, 1500);
+
+      } catch (e) { showToast('âŒ ' + e.message, 'error'); }
+
+      finally { btn.textContent = 'INJECT NOW'; btn.disabled = false; }
+
+    }
+
+    function openEditModal(tokenId, token, name, avt, presence) {
+
+      $('editTokenId').value = tokenId;
+
+      $('editTokenValue').value = token;
+
+      $('editCurrentName').textContent = name;
+
+      $('editAvtPreview').src = avt;
+
+      $('editStatus').value = presence || 'online';
+
+      $('editGlobalName').value = ''; $('editBio').value = ''; $('editCustomStatus').value = ''; $('editAvatar').value = '';
+
+      $('editModal').classList.add('active');
+
+    }
+
+    function closeEditModal() { $('editModal').classList.remove('active'); }
+
+    async function saveProfile() {
+
+      const btn = $('btnEditSubmit');
+
+      btn.textContent = 'PUBLISHING...'; btn.disabled = true;
+
+      try {
+
+        const fd = new FormData();
+
+        fd.append('token', $('editTokenValue').value);
+
+        if ($('editGlobalName').value) fd.append('global_name', $('editGlobalName').value);
+
+        if ($('editBio').value) fd.append('bio', $('editBio').value);
+
+        if ($('editCustomStatus').value) fd.append('custom_status_text', $('editCustomStatus').value);
+
+        fd.append('status', $('editStatus').value);
+
+        if ($('editAvatar').files[0]) fd.append('file', $('editAvatar').files[0]);
+
+        const r = await fetch(`${API}/profile/update-all`, { method: 'POST', body: fd });
+
+        if (!r.ok) throw new Error((await r.json()).detail);
+
+        // Update local state immediately for VIP feeling
+
+        const tokenId = parseInt($('editTokenId').value);
+
+        const idx = currentTokens.findIndex(x => x.id === tokenId);
+
+        if (idx !== -1) {
+
+          if ($('editGlobalName').value) currentTokens[idx].global_name = $('editGlobalName').value;
+
+          if ($('editBio').value) currentTokens[idx].bio = $('editBio').value;
+
+          currentTokens[idx].presence_status = $('editStatus').value;
+
+          renderTokens();
+
+        }
+
+        showToast('✨ VIP Identity Updated!');
+
+        closeEditModal();
+
+        setTimeout(loadTokens, 3000); // Background refresh later
+
+      } catch (e) { showToast('âŒ ' + e.message, 'error'); }
+
+      finally { btn.textContent = 'PUBLISH CHANGES'; btn.disabled = false; }
+
+    }
+
+    async function refreshTokenById(tokenId, btnEl = null) {
+
+      if (btnEl) btnEl.classList.add('fa-spin');
+
+      try {
+
+        const res = await fetch(`${API}/user/tokens/${tokenId}/refresh`, { method: 'POST', headers: { 'X-Session-Token': session_token } });
+
+        if (res.ok) { showToast('✅ VIP Data Synced'); loadTokens(); }
+
+        else showToast('â ï¸ Connection error', 'warning');
+
+      } catch { showToast('âŒ Sync failed', 'error'); }
+
+      finally { if (btnEl) btnEl.classList.remove('fa-spin'); }
+
+    }
+
+    async function refreshToken() {
+
+      const tokenId = $('editTokenId').value;
+
+      const btn = $('btnRefreshToken');
+
+      btn.textContent = '...'; btn.disabled = true;
+
+      try {
+
+        const res = await fetch(`${API}/user/tokens/${tokenId}/refresh`, { method: 'POST', headers: { 'X-Session-Token': session_token } });
+
+        const data = await res.json();
+
+        if (data.status === 'live' && data.info) {
+
+          $('editBio').value = data.info.bio || '';
+
+          showToast('✅ Profile data fetched');
+
+        }
+
+      } catch { showToast('âŒ Sync failed', 'error'); }
+
+      finally { btn.textContent = 'SYNC'; btn.disabled = false; }
+
+    }
+
+    async function deleteToken(tokenId) {
+
+      if (!confirm('Permanently decommission this VIP token?')) return;
+
+      try {
+
+        const res = await fetch(`${API}/user/tokens/${tokenId}`, { method: 'DELETE', headers: { 'X-Session-Token': session_token } });
+
+        if (res.ok) { showToast('đŸ—‘ï¸ Decommissioned'); loadTokens(); }
+
+      } catch { showToast('âŒ Failed to delete', 'error'); }
+
+    }
+
+    // Initialization
+
+    let tokensFetching = false;
+
+    let tokensAutoHandle = null;
+
+    async function fetchTokensLoop() {
+
+      if (!tokensFetching && !document.hidden) {
+
+        tokensFetching = true;
+
+        try { await loadTokens(); } catch(e) {}
+
+        tokensFetching = false;
+
+      }
+
+      tokensAutoHandle = setTimeout(fetchTokensLoop, 10000); // Auto-refresh every 10s
+
+    }
+
+    document.addEventListener("visibilitychange", () => {
+
+      if (!document.hidden && !tokensFetching) loadTokens();
+
+    });
+
+    function init() {
+
+      checkAuth();
+
+      loadTokens();
+
+      fetchTokensLoop();
+
+    }
+
+    init();
+
+  </script>
+
+  <script src="/static/js/sidebar.js?v=7"></script>
+
+</body>
+
+</html>

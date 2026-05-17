@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Minato FB Tool • Minato Tool🐮</title>
+  <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/sidebar.css?v=5" />
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: rgba(15, 23, 42, 0.6);
+      --surface-bright: rgba(30, 41, 59, 0.7);
+      --p: #6366f1;
+      --p-glow: rgba(99, 102, 241, 0.4);
+      --s: #10b981;
+      --s-glow: rgba(16, 185, 129, 0.4);
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --txt: #f8fafc;
+      --mu: #94a3b8;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-bright: rgba(255, 255, 255, 0.12);
+      --r: 20px;
+      --r-sm: 12px;
+      --glass: blur(16px);
+      --transit: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; outline: none; }
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* PREMIUM MESH BACKGROUND */
+    .mesh {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+      background: radial-gradient(circle at 0% 0%, #0f172a 0%, #020617 100%);
+    }
+    .blob {
+      position: absolute; border-radius: 50%;
+      opacity: 0.15; animation: floatBlob 25s infinite alternate ease-in-out;
+      /* GPU Optimized: Removed filter: blur(100px) and replaced with radial-gradient */
+    }
+    .blob-1 { width: 600px; height: 600px; background: radial-gradient(circle, var(--p) 0%, transparent 60%); top: -10%; left: -10%; }
+    .blob-2 { width: 500px; height: 500px; background: radial-gradient(circle, #8b5cf6 0%, transparent 60%); bottom: -10%; right: -10%; animation-delay: -7s; }
+    .blob-3 { width: 400px; height: 400px; background: radial-gradient(circle, #0ea5e9 0%, transparent 60%); top: 40%; left: 50%; animation-delay: -12s; }
+    @keyframes floatBlob { 
+      0% { transform: translate(0,0) scale(1) rotate(0deg); } 
+      100% { transform: translate(100px, 50px) scale(1.2) rotate(10deg); } 
+    }
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--mu); }
+    /* LAYOUT */
+    .app-container { display: flex; min-height: 100vh; position: relative; }
+    /* MAIN CONTENT */
+    main { flex: 1; padding: 48px; max-width: 1440px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+    .page-header { margin-bottom: 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+    .page-title h1 { font-size: 32px; font-weight: 900; letter-spacing: -1px; margin-bottom: 6px; }
+    .page-title p { color: var(--mu); font-size: 15px; }
+    /* PANELS */
+    .panel {
+      background: var(--surface); backdrop-filter: var(--glass);
+      border: 1px solid var(--border); border-radius: var(--r);
+      padding: 30px; margin-bottom: 32px; transition: var(--transit);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+    .panel:hover { border-color: var(--border-bright); box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2); }
+    .section-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--mu); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+    .section-title i { color: var(--p); font-size: 18px; text-shadow: 0 0 10px var(--p-glow); }    /* GRID */
+    .main-grid { display: grid; grid-template-columns: 460px 1fr; gap: 32px; align-items: start; }
+    .acc-scroll {
+      max-height: 420px; overflow-y: auto; padding-right: 8px;
+    }
+    .acc-grid { 
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; 
+    }
+    /* CARDS - COMPACT */
+    .acc-card {
+      background: var(--surface-bright); border: 1px solid var(--border);
+      border-radius: var(--r-sm); padding: 16px; display: flex; flex-direction: column;
+      align-items: center; gap: 10px; position: relative; transition: var(--transit);
+      cursor: pointer;
+    }
+    .acc-card:hover { border-color: var(--p); background: rgba(99, 102, 241, 0.08); transform: translateY(-3px); }
+    .acc-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
+    .acc-name { font-weight: 700; font-size: 13px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+    .acc-uid { font-size: 10px; color: var(--mu); font-family: monospace; opacity: 0.7; }
+    /* STATUS INDICATORS */
+    .status-badge { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; background: rgba(0,0,0,0.3); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; position: relative; }
+    .dot.live { background: var(--s); box-shadow: 0 0 10px var(--s); }
+    .dot.live::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--s); animation: pulse 1.5s infinite; }
+    .dot.dead { background: var(--danger); }
+    @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(3); } }
+    /* FORMS & INPUTS */
+    .fg { margin-bottom: 24px; }
+    .lbl { display: block; font-size: 11px; font-weight: 800; color: var(--mu); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1.5px; }
+    .input, .inp {
+      width: 100%; background: rgba(0,0,0,0.3); border: 2px solid var(--border);
+      color: var(--txt); padding: 14px 18px; border-radius: 14px; font-size: 14px;
+      transition: var(--transit); font-family: inherit;
+      -webkit-appearance: none; appearance: none;
+    }
+    select.input {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 18px center;
+        background-size: 18px;
+        padding-right: 48px;
+        cursor: pointer;
+    }
+    select.input optgroup {
+        background: #0f172a;
+        color: var(--p);
+        font-weight: 800;
+        font-size: 12px;
+        padding: 10px;
+    }
+    select.input option {
+        background: #1e293b;
+        color: #fff;
+        padding: 12px;
+        font-size: 14px;
+    }
+    .input:focus, .inp:focus { border-color: var(--p); background: rgba(0,0,0,0.5); box-shadow: 0 0 0 4px var(--p-glow); }
+    textarea.input, textarea.inp { min-height: 120px; line-height: 1.6; }
+    /* TABS */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .tab {
+      padding: 10px 18px; font-size: 13px; font-weight: 700; color: var(--mu);
+      cursor: pointer; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-bright); transition: var(--transit);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tab:hover { color: #fff; border-color: var(--mu); }
+    .tab.on { background: var(--p); color: #fff; border-color: var(--p); box-shadow: 0 8px 20px var(--p-glow); transform: translateY(-2px); }
+    /* TAB CONTENT VISIBILITY */
+    .tc { display: none; }
+    .tc.on { display: block; animation: tabFade 0.4s ease; }
+    @keyframes tabFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 28px; border-radius: 16px; font-weight: 700; cursor: pointer;
+      border: none; transition: var(--transit); font-family: inherit; font-size: 14px;
+      white-space: nowrap;
+    }
+    .btn.primary, .btn-p { background: linear-gradient(135deg, var(--p), #818cf8); color: #fff; box-shadow: 0 8px 20px var(--p-glow); }
+    .btn.primary:hover, .btn-p:hover { transform: translateY(-3px); box-shadow: 0 12px 25px var(--p-glow); filter: brightness(1.1); }
+    .btn.outline { background: transparent; border: 2px solid var(--border); color: var(--txt); }
+    .btn.outline:hover { background: var(--border); border-color: var(--mu); }
+    .btn.danger, .btn-d { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); }
+    .btn.danger:hover, .btn-d:hover { background: var(--danger); color: #fff; box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+    .btn.ghost, .btn-g { background: transparent; color: var(--mu); }
+    .btn.ghost:hover, .btn-g:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .btn.sm { padding: 8px 16px; font-size: 12px; border-radius: 10px; }
+    .btn.full { width: 100%; }
+    /* TASK MONITOR - COMPACT ROW */
+    .task-grid { display: flex; flex-direction: column; gap: 8px; }
+    .task-row {
+      background: var(--surface-bright); border: 1px solid var(--border);
+      border-radius: 12px; display: flex; align-items: center; padding: 12px 20px;
+      gap: 16px; transition: var(--transit); position: relative;
+    }
+    .task-row:hover { border-color: var(--border-bright); background: rgba(255,255,255,0.03); }
+    .task-row::before {
+      content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px;
+      background: var(--p); border-radius: 0 4px 4px 0;
+    }
+    .task-avatar-sm { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--p); }
+    .task-main { flex: 1; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr auto; align-items: center; gap: 20px; }
+    .task-entry { display: flex; flex-direction: column; }
+    .task-entry .lbl { font-size: 9px; margin: 0; opacity: 0.6; }
+    .task-entry .val { font-size: 13px; font-weight: 700; color: #fff; }
+    .task-badge { font-size: 10px; font-weight: 900; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; background: rgba(99, 102, 241, 0.1); color: var(--p); }
+    .task-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); background: rgba(0,0,0,0.2); }
+    .task-stat { padding: 15px; text-align: center; border-right: 1px solid var(--border); }
+    .task-stat:last-child { border-right: none; }
+    .task-stat .val { font-size: 20px; font-weight: 900; display: block; color: #fff; }
+    .task-stat .lbl { font-size: 9px; font-weight: 800; text-transform: uppercase; color: var(--mu); margin-top: 4px; letter-spacing: 1px; }
+    .task-progress { height: 4px; background: rgba(255,255,255,0.05); position: relative; }
+    .task-progress-bar { height: 100%; background: linear-gradient(90deg, var(--p), #818cf8); transition: 1s ease-in-out; }
+    /* FILE MANAGER */
+    .fm { background: rgba(0,0,0,0.2); border: 1px solid var(--border); overflow: hidden; }
+    .fm-bar { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
+    .fm-list { overflow-y: auto; }
+    .fi { 
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); transition: var(--transit); cursor: pointer;
+    }
+    .fi:hover { background: rgba(255,255,255,0.03); }
+    .fi.sel { background: rgba(99, 102, 241, 0.1); border-left: 3px solid var(--p); padding-left: 13px; }
+    .fi-name { font-size: 13px; font-weight: 500; color: var(--txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fm-pg { padding: 10px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); background: rgba(0,0,0,0.1); }
+    /* EMPTY STATE */
+    .empty-state { text-align: center; color: var(--mu); padding: 40px 20px; }
+    .empty-state .ico { font-size: 32px; opacity: 0.2; margin-bottom: 12px; }
+    /* MODAL */
+    .mo {
+      position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: 0.4s; padding: 20px;
+    }
+    .mo.on { opacity: 1; visibility: visible; }
+    .mo-box {
+      background: #0f172a; width: 100%; max-width: 560px; border-radius: 28px;
+      border: 1px solid var(--border-bright); padding: 40px; transform: translateY(30px); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    }
+    .mo.on .mo-box { transform: translateY(0); }
+    .mo-hd { margin-bottom: 28px; }
+    .mo-hd h2 { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; }
+    .mo-close { position: absolute; top: 32px; right: 32px; color: var(--mu); cursor: pointer; font-size: 24px; transition: var(--transit); }
+    .mo-close:hover { color: #fff; transform: rotate(90deg); }
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translate(-50%, 100px);
+      background: var(--surface-bright); backdrop-filter: var(--glass);
+      border: 1px solid var(--border-bright); padding: 14px 28px; border-radius: 50px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 12px;
+      font-weight: 700; z-index: 2000; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    #toast.on { transform: translate(-50%, 0); }
+    #toast.err { border-left: 4px solid var(--danger); color: var(--danger); }
+    /* MOBILE LAYOUT ADJUSTMENTS */
+    @media (max-width: 1024px) { 
+      main { padding: 24px 16px 120px; margin-top: 64px; }
+      .main-grid { grid-template-columns: 1fr; gap: 24px; }
+      .page-header { margin-bottom: 24px; gap: 16px; align-items: stretch; }
+      .page-title h1 { font-size: 24px; }
+      .panel { padding: 20px; border-radius: 20px; }
+    }
+    .hover-bg:hover { background: rgba(255,255,255,0.03); }
+  </style>
+</head>
+<body>
+  <noscript>
+    <div id="noscript-gate" style="position:fixed;inset:0;background:#05070a;color:#fff;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-align:center;padding:20px;">
+      <h1 style="font-size:32px;margin-bottom:16px;">Vui lòng bật JavaScript</h1>
+      <p style="color:#9ca3af;max-width:400px;line-height:1.5;">Hệ thống yêu cầu JavaScript để hoạt động. Vui lòng kiểm tra lại trình duyệt và tải lại trang.</p>
+    </div>
+  </noscript>
+  <div class="mesh">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="app-overlay" id="appOverlay"></div>
+  <div class="app-container">
+    <div id="sidebar-container"></div>
+    <main>
+      <div class="page-header">
+        <div class="page-title">
+          <h1>Facebook Tool <span id="accCount" style="font-size:14px;color:var(--mu);font-weight:500">(0 accounts)</span></h1>
+          <p>Tự động hóa Messenger</p>
+        </div>
+        <div class="actions">
+          <button class="btn primary" onclick="api('/user/fb/accounts/refresh','POST').then(()=>{loadAccounts();loadBatches()})"><i class="fa-solid fa-arrows-rotate"></i> Làm mới dữ liệu</button>
+        </div>
+      </div>
+      <section class="panel">
+        <div class="section-title" style="display:flex;justify-content:space-between;cursor:pointer;user-select:none" onclick="togglePanel('accPanelContent', this)">
+          <span><i class="fa-solid fa-users"></i> Quản lý tài khoản</span>
+          <i class="fa-solid fa-chevron-up" style="transition:0.3s"></i>
+        </div>
+        <div id="accPanelContent" style="transition:max-height 0.3s ease, opacity 0.3s ease;overflow:hidden">
+          <div class="acc-scroll" style="margin-top:16px">
+            <div class="acc-grid" id="accGrid">
+              <div class="acc-card" onclick="openModal('addFbMo')" style="border-style:dashed;border-width:2px;background:rgba(99,102,241,0.05)">
+                <div class="brand-icon" style="width:32px;height:32px;border-radius:10px;background:var(--surface-bright);box-shadow:none;border:1px solid var(--border)"><i class="fa-solid fa-plus" style="color:var(--p);font-size:12px"></i></div>
+                <span style="font-weight:700;font-size:12px">Thêm Cookie</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="section-title" style="display:flex;justify-content:space-between;cursor:pointer;user-select:none" onclick="togglePanel('batchPanelContent', this)">
+          <span><i class="fa-solid fa-layer-group"></i> Upload Cookie</span>
+          <i class="fa-solid fa-chevron-up" style="transition:0.3s"></i>
+        </div>
+        <div id="batchPanelContent" style="transition:max-height 0.3s ease, opacity 0.3s ease;overflow:hidden">
+          <div style="margin-top:16px">
+            <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px;align-items:center">
+              <button class="btn primary sm" onclick="document.getElementById('batchUp').click()"><i class="fa-solid fa-upload"></i> Tải lên file .txt</button>
+              <input type="file" id="batchUp" style="display:none" accept=".txt" onchange="uploadBatch(this)"/>
+              <p style="font-size:12px;color:var(--mu);font-weight:500">Mỗi dòng một cookie. Lọc Live/Die.</p>
+            </div>
+            <div class="fm" id="batchList" style="max-height: 220px; border-radius:14px">
+              <div style="padding:40px;text-align:center;color:var(--mu)">
+                <i class="fa-solid fa-box-open" style="font-size:32px;opacity:0.2;margin-bottom:12px"></i>
+                <p style="font-size:13px">Chưa có tệp batch nào</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="main-grid">
+        <div class="config-col">
+          <section class="panel">
+            <div class="section-title"><i class="fa-solid fa-gears"></i> Cấu hình Task</div>
+            <div class="fg">
+              <label class="lbl" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:rgba(99,102,241,0.1);padding:16px 20px;border-radius:16px;border:1px solid rgba(99,102,241,0.2)" onclick="togglePanel('taskAccContent', this)">
+                <span style="font-weight:800;color:var(--p);font-size:14px;letter-spacing:0.5px"><i class="fa-solid fa-users-viewfinder"></i> CHỌN TÀI KHOẢN NHẬN LỆNH</span>
+                <div style="display:flex;gap:16px;align-items:center">
+                  <span style="color:var(--p);font-size:12px;font-weight:bold;background:rgba(99,102,241,0.2);padding:6px 12px;border-radius:8px;transition:0.3s" class="hover-bg" onclick="event.stopPropagation();selectAllAccs()"><i class="fa-solid fa-check-double"></i> Chọn tất cả Acc</span>
+                  <i class="fa-solid fa-chevron-up" style="transition:0.3s;color:var(--p);font-size:16px"></i>
+                </div>
+              </label>
+              <div id="taskAccContent" style="transition:max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;overflow:hidden;max-height:1500px;opacity:1">
+                <div style="display:flex;gap:12px;margin-top:16px">
+                  <div id="cookieSelContainer" class="input" style="flex:1;padding:0;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;background:rgba(15,23,42,0.6);border-color:rgba(255,255,255,0.1);border-radius:16px">
+                  </div>
+                  <button class="btn primary" style="padding:0 20px;border-radius:16px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 8px 20px -6px rgba(99,102,241,0.5)" onclick="openModal('addFbMo')">
+                    <i class="fa-solid fa-plus" style="font-size:16px"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="fg">
+              <label class="lbl">ID Box nhận (UID / TID)</label>
+              <input type="text" id="idBox" class="input" placeholder="Dán ID người nhận hoặc Group ID..."/>
+            </div>
+            <div class="fg">
+              <label class="lbl">Delay gửi (giây)</label>
+              <input type="number" id="delay" class="input" value="3" min="1" max="300"/>
+            </div>
+            <label class="lbl">Chế Độ Hoạt Động</label>
+            <div class="tabs">
+              <div class="tab on" data-tab="text" onclick="switchTab('text')"><i class="fa-solid fa-font"></i> Text</div>
+              <div class="tab" data-tab="file" onclick="switchTab('file')"><i class="fa-solid fa-file-lines"></i> File</div>
+              <div class="tab" data-tab="codelag" onclick="switchTab('codelag')"><i class="fa-solid fa-bomb"></i> Lag</div>
+              <div class="tab" data-tab="treo_nen" onclick="switchTab('treo_nen')"><i class="fa-solid fa-clock-rotate-left"></i> Treo</div>
+              <div class="tab" data-tab="nhay_name" onclick="switchTab('nhay_name')"><i class="fa-solid fa-pen-nib"></i> Name</div>
+              <div class="tab" data-tab="share_contact" onclick="switchTab('share_contact')"><i class="fa-solid fa-address-book"></i> Contact</div>
+              <div class="tab" data-tab="nhay_poll" onclick="switchTab('nhay_poll')"><i class="fa-solid fa-chart-bar"></i> Poll</div>
+              <div class="tab" data-tab="nhay_tag" onclick="switchTab('nhay_tag')"><i class="fa-solid fa-tags"></i> Tag</div>
+            </div>
+            <div class="tc-container">
+              <div class="tc on" id="tc-text">
+                <div class="fg">
+                  <label class="lbl">Nội dung tin nhắn <span id="charCount" style="color:var(--p)"></span></label>
+                  <textarea id="textContent" class="input" placeholder="Nhập nội dung spam..." oninput="updateCharCount()"></textarea>
+                </div>
+              </div>
+              <div class="tc" id="tc-file">
+                <div class="fm" style="border-radius:14px">
+                  <div class="fm-bar">
+                    <input type="text" id="fileSearch" class="inp" style="background:transparent;border:none;padding:8px" placeholder="🔍 Tìm file..." oninput="filterFiles()"/>
+                    <button class="btn primary btn-sm" onclick="document.getElementById('fileUp').click()">📤 Upload</button>
+                    <input type="file" id="fileUp" style="display:none" accept=".txt" onchange="uploadFile(this)"/>
+                  </div>
+                  <div class="fm-list" id="fileList" style="max-height: 200px">
+                    <div style="padding:20px;text-align:center;color:var(--mu)">📂 Chưa có file</div>
+                  </div>
+                  <div style="padding:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+                    <span id="fileInfo" style="font-size:11px;color:var(--mu)">0 files</span>
+                    <div style="display:flex;gap:4px">
+                      <button class="btn ghost btn-sm" id="pgPrev" onclick="changePage(-1)">‹</button>
+                      <span id="pgLabel" style="font-size:11px;font-weight:800">1/1</span>
+                      <button class="btn ghost btn-sm" id="pgNext" onclick="changePage(1)">›</button>
+                    </div>
+                  </div>
+                </div>
+                <div style="margin-top:12px;font-size:12px;color:var(--p)">Đã chọn: <span id="selFileName" style="font-weight:700">Chưa chọn file</span></div>
+                <input type="hidden" id="selFileId"/>
+              </div>
+              <div class="tc" id="tc-codelag">
+                <div class="fg" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);padding:18px;border-radius:16px">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+                    <i class="fa-solid fa-radiation" style="color:var(--danger);font-size:24px"></i>
+                    <h4 style="color:var(--danger);font-weight:900">Code Lag Mode</h4>
+                  </div>
+                  <p style="font-size:12px;color:var(--mu);line-height:1.6">Gửi chuỗi ký tự đặc biệt khiến app Messenger của người nhận <strong>bị lag/crash</strong> ngay lập tức.</p>
+                </div>
+                <div class="fg" style="margin-top:16px">
+                  <label class="lbl">Custom Codelag (Để trống = Mặc định)</label>
+                  <textarea id="codelagContent" class="input" style="min-height:80px;font-family:'JetBrains Mono', monospace;font-size:12px" placeholder="Nhập codelag..."></textarea>
+                </div>
+              </div>
+              <div class="tc" id="tc-treo_nen">
+                <div class="fg" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);padding:18px;border-radius:16px">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+                    <i class="fa-solid fa-leaf" style="color:var(--s);font-size:24px"></i>
+                    <h4 style="color:var(--s);font-weight:900">Treo Nền</h4>
+                  </div>
+                  <p style="font-size:12px;color:var(--mu);line-height:1.6">Gửi tin nhắn nhẹ (".") định kỳ để duy trì tương tác và giữ acc không bị logout.</p>
+                </div>
+              </div>
+              <div class="tc" id="tc-nhay_name">
+                <div class="fg" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);padding:18px;border-radius:16px">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+                    <i class="fa-solid fa-signature" style="color:#a78bfa;font-size:24px"></i>
+                    <h4 style="color:#a78bfa;font-weight:900">Nhây Name</h4>
+                  </div>
+                  <p style="font-size:12px;color:var(--mu);line-height:1.6">Đổi tên group liên tục theo danh sách. Mỗi dòng 1 tên hoặc chọn từ file.</p>
+                </div>
+                <div class="fg" style="margin-top:16px">
+                  <label class="lbl">Danh sách tên (mỗi dòng 1 tên)</label>
+                  <textarea id="nhayNameContent" class="input" style="min-height:90px;font-size:12px;font-family:monospace" placeholder="Tên 1\nTên 2\nTên 3"></textarea>
+                </div>
+                <div class="fg" style="margin-top:16px">
+                  <label class="lbl">Hoặc chọn file tên</label>
+                  <div class="fm" style="border-radius:14px">
+                    <div class="fm-bar">
+                      <input type="text" id="nhayFileSearch" class="inp" style="background:transparent;border:none;padding:8px" placeholder="🔍 Tìm file..." oninput="renderFiles(null,{containerId:'nhayFileList',searchId:'nhayFileSearch',infoId:'nhayFileInfo',selIdInput:'nhaySelFileId',selNameId:'nhaySelFileName'})"/>
+                      <button class="btn primary btn-sm" onclick="document.getElementById('nhayFileUp').click()">📤 Upload</button>
+                      <input type="file" id="nhayFileUp" style="display:none" accept=".txt" onchange="uploadFile(this)"/>
+                    </div>
+                    <div class="fm-list" id="nhayFileList" style="max-height: 150px">
+                      <div style="padding:20px;text-align:center;color:var(--mu)">📂 Chưa có file</div>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px;font-size:12px;color:var(--p)">Đã chọn: <span id="nhaySelFileName" style="font-weight:700">Chưa chọn file</span></div>
+                  <input type="hidden" id="nhaySelFileId"/>
+                </div>
+              </div>
+              <div class="tc" id="tc-share_contact">
+                <div class="fg" style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);padding:18px;border-radius:16px">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+                    <i class="fa-solid fa-address-card" style="color:#22c55e;font-size:24px"></i>
+                    <h4 style="color:#22c55e;font-weight:900">Chia Sẻ Liên Hệ</h4>
+                  </div>
+                  <p style="font-size:12px;color:var(--mu);line-height:1.6">Liên tục chia sẻ một UID Contact vào Thread (MQTT Mode).</p>
+                </div>
+                <div class="fg" style="margin-top:16px">
+                  <label class="lbl">UID Contact cần chia sẻ <strong style="color:var(--danger)">*</strong></label>
+                  <input type="text" id="shareContactId" class="input" placeholder="Ví dụ: 61550687319101" />
+                </div>
+                <div class="fg" style="margin-top:16px">
+                  <label class="lbl">Tin nhắn kèm theo (Tùy chọn)</label>
+                  <input type="text" id="shareContactText" class="input" placeholder="Chào mừng bạn đến với..." />
+                </div>
+              </div>
+              <div class="tc" id="tc-nhay_poll">
+                <div class="fg" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);padding:18px;border-radius:16px">
+                   <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+                    <i class="fa-solid fa-square-poll-vertical" style="color:#3b82f6;font-size:24px"></i>
+                    <h4 style="color:#3b82f6;font-weight:900">Nhây Poll</h4>
+                  </div>
+                  <p style="font-size:12px;color:var(--mu);line-height:1.6">Tạo poll liên tục với các đáp án ngẫu nhiên trong group.</p>
+                </div>
+                <div class="fg" style="margin-top:16px">
+                  <label class="lbl">Danh sách đáp án (mỗi dòng 1 đáp án)</label>
+                  <textarea id="nhayPollContent" class="input" style="min-height:90px;font-size:12px;font-family:monospace" placeholder="Đáp án 1\nĐáp án 2\nĐáp án 3"></textarea>
+                </div>
+                <div class="fg" style="margin-top:16px">
+                  <label class="lbl">Hoặc chọn file đáp án</label>
+                  <div class="fm" style="border-radius:14px">
+                    <div class="fm-bar">
+                      <input type="text" id="pollFileSearch" class="inp" style="background:transparent;border:none;padding:8px" placeholder="🔍 Tìm file..." oninput="renderFiles(null,{containerId:'pollFileList',searchId:'pollFileSearch',infoId:'pollFileInfo',selIdInput:'pollSelFileId',selNameId:'pollSelFileName',pgLabelId:'pollPgLabel',pgPrevId:'pollPgPrev',pgNextId:'pollPgNext'})"/>
+                      <button class="btn primary btn-sm" onclick="document.getElementById('pollFileUp').click()">📤 Upload</button>
+                      <input type="file" id="pollFileUp" style="display:none" accept=".txt" onchange="uploadFile(this)"/>
+                    </div>
+                    <div class="fm-list" id="pollFileList" style="max-height: 150px">
+                      <div style="padding:20px;text-align:center;color:var(--mu)">📂 Chưa có file</div>
+                    </div>
+                  </div>
+                  <div style="margin-top:12px;font-size:12px;color:var(--p)">Đã chọn: <span id="pollSelFileName" style="font-weight:700">Chưa chọn file</span></div>
+                  <input type="hidden" id="pollSelFileId"/>
+                </div>
+              </div>
+              <div class="tc" id="tc-nhay_tag">
+                <div class="fg" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);padding:18px;border-radius:16px">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+                    <i class="fa-solid fa-at" style="color:var(--danger);font-size:24px"></i>
+                    <h4 style="color:var(--danger);font-weight:900">Nhây Tag</h4>
+                  </div>
+                  <p style="font-size:12px;color:var(--mu);line-height:1.6">Tag liên tục 1 hoặc nhiều người (UID) vào Thread.</p>
+                </div>
+                <div class="fg" style="margin-top:16px">
+                  <label class="lbl">Danh sách UID người cần tag (cách nhau bằng dấu cách)</label>
+                  <input type="text" id="nhayTagUids" class="input" placeholder="Ví dụ: 1000123 1000456"/>
+                </div>
+                <div class="fg" style="margin-top:16px">
+                   <label class="lbl">Nội dung tag kèm theo</label>
+                   <input type="text" id="nhayTagText" class="input" placeholder="Ví dụ: John Doe ơi..."/>
+                </div>
+              </div>
+            </div>
+            <button class="btn primary full" style="margin-top:24px;height:54px;font-size:16px;letter-spacing:1px" onclick="startTask()" id="startBtn">
+              🚀 KHỞI TẠO TIẾN TRÌNH
+            </button>
+          </section>
+        </div>
+        <div class="monitor-col">
+          <section class="panel">
+            <div class="section-title" style="justify-content:space-between">
+              <span><i class="fa-solid fa-tower-broadcast"></i> Task Monitor <span id="taskCount" style="font-size:12px;opacity:0.6">(0)</span></span>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span id="lastUpdate" style="font-size:10px;color:var(--mu)"></span>
+                <button class="btn ghost btn-sm" onclick="loadTasks()" style="border-radius:8px"><i class="fa-solid fa-rotate"></i></button>
+              </div>
+            </div>
+            <div id="taskGrid" class="task-grid">
+              <div style="padding:48px;text-align:center;color:var(--mu)">
+                <i class="fa-solid fa-moon" style="font-size:32px;display:block;margin-bottom:12px;opacity:0.2"></i>
+                <p style="font-size:13px">Hệ thống đang nghỉ ngơi. Chưa có task nào.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="mo" id="addFbMo" onclick="if(event.target===this)closeModal('addFbMo')">
+    <div class="mo-box" style="max-width:550px; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(20px); border: 1px solid rgba(99,102,241,0.2); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); padding: 32px;">
+      <div class="mo-hd" style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 20px; margin-bottom: 24px;">
+        <h2 style="font-size:24px; font-weight:800; background: linear-gradient(135deg, #a855f7, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><i class="fa-solid fa-cookie-bite" style="color:#6366f1; -webkit-text-fill-color: initial;"></i> Nạp Tài Khoản Mới</h2>
+        <p style="font-size:14px; color:var(--mu); margin-top:10px; font-weight:500; line-height:1.5">Dán Cookie Facebook vào khu vực bên dưới. Hệ thống sẽ AI phân tích, check Live/Die và trích xuất UID tự động cực mượt.</p>
+        <button class="mo-close" onclick="closeModal('addFbMo')" style="top:32px; right:32px; background:rgba(255,255,255,0.05); border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; transition:0.2s">✕</button>
+      </div>
+      <div class="fg">
+        <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; position:relative; transition:0.3s" onfocusin="this.style.borderColor='var(--p)';this.style.boxShadow='0 0 0 4px rgba(99,102,241,0.1)'" onfocusout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.boxShadow='none'">
+           <label class="lbl" style="color:var(--p); font-size:12px; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:16px; display:flex; align-items:center; gap:8px"><i class="fa-solid fa-code"></i> Chuỗi Dữ Liệu Cookie</label>
+           <textarea id="cookieInput" class="input" style="height:160px; font-family:'Menlo', monospace; font-size:13px; background:transparent; border:none; padding:0; color:var(--text); resize:none; line-height:1.5" placeholder="Ví dụ: c_user=1000...; xs=74:abc...; fr=...; datr=...;"></textarea>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:36px">
+        <div style="display:flex; align-items:center; gap:8px; color:var(--mu); font-size:13px; font-weight:600">
+           <i class="fa-solid fa-shield-halved" style="color:var(--s)"></i> <span>Bảo mật mã hoá an toàn 100%</span>
+        </div>
+        <div style="display:flex; gap:16px">
+          <button class="btn ghost" onclick="closeModal('addFbMo')" style="border-radius:14px; padding:12px 24px; font-weight:600;">Huỷ bỏ</button>
+          <button class="btn primary" id="saveCkBtn" onclick="submitAddFb()" style="border-radius:14px; padding:12px 32px; font-weight:800; font-size:15px; box-shadow: 0 8px 20px -6px rgba(99,102,241,0.6);"><i class="fa-solid fa-bolt"></i> Xác Kết & Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mo" id="accInfoMo" onclick="if(event.target===this)closeModal('accInfoMo')">
+    <div class="mo-box">
+      <div class="mo-hd" style="display:flex;gap:16px;align-items:center;">
+        <div>
+          <h2 id="infoName" style="font-size:20px;font-weight:800">Tên TK</h2>
+          <div style="font-size:12px;color:var(--mu);margin-top:4px;font-family:monospace" id="infoUid">UID: ...</div>
+          <div id="infoStatus" class="status-badge" style="display:inline-flex;margin-top:6px">Status</div>
+        </div>
+        <button class="mo-close" onclick="closeModal('accInfoMo')" style="top:24px;right:24px">✕</button>
+      </div>
+      <div class="fg">
+        <label class="lbl">🔗 Profile Link</label>
+        <a id="infoLink" href="#" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:rgba(99, 102, 241, 0.1);color:var(--p);padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:13px;width:100%;border:1px solid rgba(99, 102, 241, 0.2)">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> <span id="infoLinkText">Mở trang cá nhân</span>
+        </a>
+      </div>
+      <div class="fg" style="margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+          <label class="lbl" style="margin:0">🍪 Cookie Chi Tiết</label>
+          <div style="display:flex;gap:8px">
+            <button class="btn ghost btn-sm" onclick="copyCookie()" style="padding:4px 8px"><i class="fa-regular fa-copy"></i> Copy</button>
+            <button class="btn ghost btn-sm" onclick="toggleCookieMask()" style="padding:4px 8px" id="maskBtn"><i class="fa-regular fa-eye-slash"></i> Ẩn</button>
+          </div>
+        </div>
+        <textarea id="infoCookie" class="input" style="height:120px;font-family:monospace;font-size:11px;color:var(--mu);word-break:break-all;resize:none" readonly></textarea>
+      </div>
+    </div>
+  </div>
+  <div id="toast">✓</div>
+  <script>
+// ──── STATE ─────────────────────────────────
+let mode = 'text';
+let files = [];
+let accs = [];
+let batches = [];
+let pg = 1;
+const PG_SIZE = 15;
+// ──── UTILITY ───────────────────────────────
+function toast(msg, err=false){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = err ? 'on err' : 'on';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.className = '', 3500);
+}
+function api(url, method='GET', body=null){
+  const tok = localStorage.getItem('session_token');
+  if(!tok){ location.href='/'; return Promise.reject('No session'); }
+  const h = {'X-Session-Token': tok};
+  if(body && !(body instanceof FormData)){
+    h['Content-Type']='application/json';
+    body = JSON.stringify(body);
+  }
+  return fetch(url,{method,headers:h,body}).then(r=>{
+    if(r.status===401){ localStorage.removeItem('session_token'); location.href='/'; throw new Error('Unauthorized'); }
+    return r;
+  });
+}
+function fmtTime(s){
+  const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+  return [h&&h+'h',m&&m+'m',sec+'s'].filter(Boolean).join(' ');
+}
+// ──── NAV / AUTH ─────────────────────────────
+async function initUser(){
+  try{
+    const r = await api('/auth/me');
+    if(r.ok){
+      const u = await r.json();
+      document.getElementById('uname').textContent = u.username || 'User';
+      const t = document.getElementById('utier');
+      t.textContent = (u.tier||'FREE').toUpperCase();
+      const colors = {free:'rgba(107,118,154,.2)',basic:'rgba(59,130,246,.2)',pro:'rgba(168,85,247,.2)',admin:'rgba(251,191,36,.2)'};
+      const tcolors = {free:'#6b7a9a',basic:'#60a5fa',pro:'#c084fc',admin:'#fbbf24'};
+      const k = (u.tier||'free').toLowerCase();
+      t.style.background = colors[k]||colors.free;
+      t.style.color = tcolors[k]||tcolors.free;
+    }
+  }catch(e){}
+}
+const _btnLogout = document.getElementById('btnLogout');
+if(_btnLogout) _btnLogout.onclick = ()=>{ localStorage.removeItem('session_token'); location.href='/'; };
+function togglePanel(id, el) {
+  const content = document.getElementById(id);
+  const icon = el.querySelector('i.fa-chevron-up, i.fa-chevron-down');
+  if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+    content.style.maxHeight = '0px';
+    content.style.opacity = '0';
+    if(icon) { icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); }
+  } else {
+    content.style.maxHeight = content.scrollHeight + 100 + 'px';
+    content.style.opacity = '1';
+    if(icon) { icon.classList.remove('fa-chevron-down'); icon.classList.add('fa-chevron-up'); }
+  }
+}
+function viewAcc(id){
+  const a = accs.find(x=>x.id===id);
+  if(!a) return;
+  document.getElementById('infoName').textContent = a.name || 'FB User';
+  document.getElementById('infoUid').textContent = 'UID: ' + a.uid;
+  const statBox = document.getElementById('infoStatus');
+  statBox.innerHTML = `<span class="dot ${a.status==='live'?'live':'dead'}"></span> ${a.status==='live'?'Đang Live':'Đã Die / Checkpoint'}`;
+  const linkEl = document.getElementById('infoLink');
+  linkEl.href = `https://facebook.com/${a.uid}`;
+  document.getElementById('infoLinkText').textContent = `https://facebook.com/${a.uid}`;
+  const ckEl = document.getElementById('infoCookie');
+  ckEl.dataset.full = a.cookie;
+  if(ckEl.dataset.masked === 'false') {
+    ckEl.value = a.cookie;
+  } else {
+    ckEl.value = a.cookie.substring(0, 15) + '...[Đã ẩn do bảo mật]...' + a.cookie.substring(a.cookie.length-15);
+    ckEl.dataset.masked = 'true';
+    document.getElementById('maskBtn').innerHTML = '<i class="fa-regular fa-eye"></i> Hiện';
+  }
+  openModal('accInfoMo');
+}
+function copyCookie(){
+  const ck = document.getElementById('infoCookie').dataset.full;
+  navigator.clipboard.writeText(ck);
+  toast('Đã copy cookie!');
+}
+function toggleCookieMask(){
+  const ckEl = document.getElementById('infoCookie');
+  const btn = document.getElementById('maskBtn');
+  if(ckEl.dataset.masked === 'true') {
+    ckEl.value = ckEl.dataset.full;
+    ckEl.dataset.masked = 'false';
+    btn.innerHTML = '<i class="fa-regular fa-eye-slash"></i> Ẩn';
+  } else {
+    ckEl.value = ckEl.dataset.full.substring(0, 15) + '...[Đã ẩn do bảo mật]...' + ckEl.dataset.full.substring(ckEl.dataset.full.length-15);
+    ckEl.dataset.masked = 'true';
+    btn.innerHTML = '<i class="fa-regular fa-eye"></i> Hiện';
+  }
+}
+// ──── MODAL ──────────────────────────────────
+function openModal(id){ document.getElementById(id).classList.add('on'); }
+function closeModal(id){
+  document.getElementById(id).classList.remove('on');
+  if(id==='addFbMo') document.getElementById('cookieInput').value='';
+}
+// ──── ACCOUNTS ───────────────────────────────
+const BAD_NAMES = new Set(['', 'Unknown', 'Lỗi', 'Error', 'Facebook', 'Messenger', null, undefined]);
+async function loadAccounts(){
+  try{
+    const r = await api('/user/fb/accounts');
+    if(!r.ok) return;
+    accs = await r.json();
+    renderAccounts();
+    renderCookieSelect();
+    // Nếu có tài khoản thiếu name/avatar, trigger repair ngầm rồi reload sau 4s
+    const hasBroken = accs.some(a => BAD_NAMES.has(a.name) || !a.avatar_url);
+    if(hasBroken){
+      api('/user/fb/accounts/refresh', 'POST').then(() => setTimeout(loadAccounts, 4000)).catch(()=>{});
+    }
+  }catch(e){}
+}
+function renderAccounts(){
+  const grid = document.getElementById('accGrid');
+  document.getElementById('accCount').textContent = `(${accs.length} accounts)`;
+  let html = `
+    <div class="acc-card" onclick="openModal('addFbMo')" style="border-style:dashed;border-width:2px;background:rgba(99,102,241,0.05);justify-content:center">
+      <div class="brand-icon" style="width:32px;height:32px;border-radius:10px;background:var(--surface-bright);box-shadow:none;border:1px solid var(--border)"><i class="fa-solid fa-plus" style="color:var(--p);font-size:12px"></i></div>
+      <span style="font-weight:700;font-size:12px">Thêm Cookie</span>
+    </div>
+  `;
+  accs.forEach(a=>{
+    const name = (a.name && !BAD_NAMES.has(a.name)) ? a.name : (a.uid || 'FB');
+    // Use UID last 2 digits as initials fallback (more unique per account)
+    const initials = encodeURIComponent(name.substring(0,2).toUpperCase());
+    const avt = `https://graph.facebook.com/${a.uid}/picture?height=720&width=720&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
+    const fallback = `https://ui-avatars.com/api/?name=${initials}&background=6366f1&color=fff&size=100&bold=true`;
+    const dispName = (a.name && !BAD_NAMES.has(a.name)) ? a.name : '...';
+    html += `
+      <div class="acc-card" onclick="viewAcc(${a.id})">
+        <button class="btn ghost btn-sm" style="position:absolute;top:5px;right:5px;padding:2px 6px;font-size:10px;border-radius:6px;z-index:2" onclick="delAcc(${a.id},event)">✕</button>
+        <div class="status-badge" style="position:absolute;top:5px;left:5px;z-index:2;padding:2px 6px;font-size:9px">
+          <span class="dot ${a.status==='live'?'live':'dead'}" style="width:6px;height:6px"></span>
+          ${a.status==='live'?'Live':'Die'}
+        </div>
+        <div class="acc-name" style="margin-top:20px">${dispName}</div>
+        <div class="acc-uid">${a.uid}</div>
+      </div>`;
+  });
+  grid.innerHTML = html;
+}
+function renderCookieSelect(){
+  const container = document.getElementById('cookieSelContainer');
+  let html = '';
+  if(batches && batches.length > 0) {
+      html += `<div style="padding:8px 14px;background:#0f172a;color:var(--p);font-size:11px;font-weight:800;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)">📁 TỆP COOKIES BATCH</div>`;
+      batches.forEach(b => {
+          html += `
+          <label style="display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border);cursor:pointer;gap:10px;transition:0.2s" class="hover-bg">
+            <input type="radio" name="selected_cookies" value="BATCH_${b.id}" style="accent-color:var(--p);width:16px;height:16px"/>
+            <span style="font-size:13px;font-weight:600">[UPLOAD] ${b.original_name} (${b.live_count} Live)</span>
+          </label>`;
+      });
+  }
+  if(accs && accs.length > 0) {
+      html += `<div style="padding:8px 14px;background:#0f172a;color:var(--p);font-size:11px;font-weight:800;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)">👤 TÀI KHOẢN ĐƠN LẺ</div>`;
+      accs.forEach(a=>{
+        const dispName = a.name || 'FB User';
+        html += `
+        <label style="display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border);cursor:pointer;gap:12px;transition:0.2s" class="hover-bg">
+          <input type="checkbox" name="selected_cookies" value="${a.cookie}" class="acc-chk" style="accent-color:var(--p);width:16px;height:16px" onchange="document.querySelectorAll('input[type=radio][name=selected_cookies]').forEach(r=>r.checked=false)"/>
+          <div style="display:flex;flex-direction:column;line-height:1.2">
+             <span style="font-size:13px;font-weight:700">${dispName} ${a.status==='live'?'<span style="color:var(--s);font-size:10px">● Live</span>':'<span style="color:var(--danger);font-size:10px">● Die</span>'}</span>
+             <span style="color:var(--mu);font-family:monospace;font-size:11px;opacity:0.8">${a.uid}</span>
+          </div>
+        </label>`;
+      });
+  }
+  if(!html) {
+      html = '<div style="padding:16px;color:var(--mu);text-align:center;font-size:13px">Chưa có tài khoản nào. Hãy thêm tài khoản!</div>';
+  }
+  container.innerHTML = html;
+  container.querySelectorAll('input[type="radio"]').forEach(r => {
+      r.addEventListener('change', () => {
+          if(r.checked) {
+              container.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+          }
+      });
+  });
+}
+function selectAllAccs() {
+    const container = document.getElementById('cookieSelContainer');
+    container.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    container.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = true);
+}
+// ──── BATCHES (TỆP COOKIE) ────────────────────────
+async function loadBatches(){
+  try{
+    const r = await api('/user/fb/cookies/batches');
+    if(r.ok){
+      batches = await r.json();
+      renderBatches();
+      renderCookieSelect();
+    }
+  }catch(e){}
+}
+function renderBatches(){
+  const el = document.getElementById('batchList');
+  if(!batches.length){
+    el.innerHTML = `<div class="empty-state" style="padding:20px"><div class="ico">📂</div><div>Chưa có tệp cookie nào (Mỗi dòng 1 cookie)</div></div>`;
+    return;
+  }
+  let h = '';
+  batches.forEach(b=>{
+    const d = new Date(b.created_at).toLocaleString();
+    h += `<div class="f-item">
+      <div class="f-name">📁 ${b.original_name} <br/><span style="font-size:11px;color:var(--green);font-weight:600">${b.live_count} Live</span> / <span style="font-size:11px;color:var(--red)">${b.die_count} Die</span> <span style="color:var(--mu)">| ${d}</span></div>
+      <button class="del-btn inline" onclick="delBatch(${b.id}, this)">✕</button>
+    </div>`;
+  });
+  el.innerHTML = h;
+}
+async function uploadBatch(inp){
+  const file = inp.files[0];
+  if(!file) return;
+  toast('Đang đọc file và check Live/Die toàn diện cho Batch, vui lòng đợi vài giây...', false);
+  try{
+    const fd = new FormData(); fd.append('file', file);
+    const r = await api('/user/fb/cookies/upload_batch', 'POST', fd);
+    const d = await r.json();
+    if(r.ok){
+      toast(`✅ ${d.message}`);
+      loadBatches();
+    }else{
+      toast(d.detail||'Lỗi upload batch', true);
+    }
+  }catch(e){ toast('Lỗi mạng', true); }
+  inp.value = '';
+}
+async function delBatch(id, btn){
+  if(!confirm('Bạn muốn xoá Lịch sử Tệp Cookie này?')) return;
+  const old = btn.innerHTML;
+  btn.innerHTML = '...'; btn.disabled=true;
+  try{
+    const r = await api(`/user/fb/cookies/batches/${id}`, 'DELETE');
+    const d = await r.json();
+    if(r.ok){
+      toast('✅ Đã xoá Tệp Cookie');
+      loadBatches();
+    }else toast(d.detail||'Lỗi', true);
+  }catch(e){ toast('Lỗi mạng', true); btn.innerHTML = old; btn.disabled=false; }
+}
+async function submitAddFb(){
+  const ck = document.getElementById('cookieInput').value.trim();
+  if(!ck) return toast('Nhập cookie vào đã!', true);
+  const btn = document.getElementById('saveCkBtn');
+  btn.innerHTML = '<span class="spinner"></span> Đang kiểm tra...';
+  btn.disabled = true;
+  try{
+    const fd = new FormData(); fd.append('cookie', ck);
+    const r = await api('/user/fb/add','POST',fd);
+    const d = await r.json();
+    if(r.ok){ toast('✅ Nạp cookie thành công!'); closeModal('addFbMo'); loadAccounts(); }
+    else toast(d.detail||'Lỗi', true);
+  }catch(e){ toast('Lỗi kết nối', true); }
+  finally{ btn.innerHTML='💾 Kiểm tra & Lưu'; btn.disabled=false; }
+}
+async function delAcc(id, e){
+  e.stopPropagation();
+  if(!confirm('Xoá tài khoản này?')) return;
+  try{
+    const r = await api(`/user/fb/accounts/${id}`,'DELETE');
+    if(r.ok){ toast('Đã xoá tài khoản'); loadAccounts(); }
+  }catch(e){}
+}
+// ──── TABS ───────────────────────────────────
+function switchTab(t){
+  mode = t;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
+  document.querySelectorAll('.tc').forEach(c=>c.classList.toggle('on', c.id===`tc-${t}`));
+  if(t==='file' || t==='nhay_name' || t==='nhay_poll') loadFiles();
+}
+// ──── CHAR COUNT ─────────────────────────────
+function updateCharCount(){
+  const n = document.getElementById('textContent').value.length;
+  const el = document.getElementById('charCount');
+  el.textContent = `${n}/500`;
+  el.style.color = n>500 ? 'var(--red)' : n>400 ? 'var(--yellow)' : 'var(--mu)';
+}
+// ──── FILES ──────────────────────────────────
+async function loadFiles(){
+  try{
+    const r = await api('/user/fb/files');
+    if(!r.ok) return;
+    files = await r.json();
+    pg = 1;
+    renderFiles();
+    renderFiles(null, {containerId:'nhayFileList', searchId:'nhayFileSearch', infoId:'nhayFileInfo', selIdInput:'nhaySelFileId', selNameId:'nhaySelFileName', pgLabelId:'nhayPgLabel', pgPrevId:'nhayPgPrev', pgNextId:'nhayPgNext'});
+    renderFiles(null, {containerId:'pollFileList', searchId:'pollFileSearch', infoId:'pollFileInfo', selIdInput:'pollSelFileId', selNameId:'pollSelFileName', pgLabelId:'pollPgLabel', pgPrevId:'pollPgPrev', pgNextId:'pollPgNext'});
+  }catch(e){}
+}
+function filterFiles(){
+  const q = document.getElementById('fileSearch').value.toLowerCase();
+  const filtered = files.filter(f=>f.original_name.toLowerCase().includes(q));
+  pg = 1;
+  renderFiles(filtered);
+}
+function renderFiles(list, opts = {}){
+  const containerId = opts.containerId || 'fileList';
+  const searchId = opts.searchId || 'fileSearch';
+  const infoId = opts.infoId || 'fileInfo';
+  const selIdInput = opts.selIdInput || 'selFileId';
+  const selNameId = opts.selNameId || 'selFileName';
+  if(!list) list = files;
+  const q = document.getElementById(searchId).value.toLowerCase();
+  if(q) list = files.filter(f=>f.original_name.toLowerCase().includes(q));
+  const total = list.length;
+  const pages = Math.max(1, Math.ceil(total/PG_SIZE));
+  if(pg>pages) pg=pages;
+  const slice = list.slice((pg-1)*PG_SIZE, pg*PG_SIZE);
+  const pgLabelId = opts.pgLabelId || 'pgLabel';
+  const pgPrevId = opts.pgPrevId || 'pgPrev';
+  const pgNextId = opts.pgNextId || 'pgNext';
+  document.getElementById(infoId).textContent = `${total}/50 file`;
+  document.getElementById(pgLabelId).textContent = `${pg}/${pages}`;
+  document.getElementById(pgPrevId).disabled = pg<=1;
+  document.getElementById(pgNextId).disabled = pg>=pages;
+  const selId = parseInt(document.getElementById(selIdInput).value)||0;
+  const box = document.getElementById(containerId);
+  if(!slice.length){
+    box.innerHTML = `<div class="empty-state" style="padding:20px"><div class="ico">📂</div><div>Chưa có file nào</div></div>`;
+    return;
+  }
+  box.innerHTML = slice.map(f=>`
+    <div class="fi ${f.id===selId?'sel':''}" onclick="selFile(${f.id},'${f.original_name.replace(/'/g,'&apos;')}')">
+      <div class="fi-name">📄 ${f.original_name}</div>
+      <button class="btn btn-d btn-sm" style="padding:3px 8px;font-size:11px" onclick="delFile(${f.id},event)">✕</button>
+    </div>
+  `).join('');
+}
+function changePage(d){
+  pg += d;
+  renderFiles();
+  renderFiles(null, {containerId:'nhayFileList', searchId:'nhayFileSearch', infoId:'nhayFileInfo', selIdInput:'nhaySelFileId', selNameId:'nhaySelFileName', pgLabelId:'nhayPgLabel', pgPrevId:'nhayPgPrev', pgNextId:'nhayPgNext'});
+  renderFiles(null, {containerId:'pollFileList', searchId:'pollFileSearch', infoId:'pollFileInfo', selIdInput:'pollSelFileId', selNameId:'pollSelFileName', pgLabelId:'pollPgLabel', pgPrevId:'pollPgPrev', pgNextId:'pollPgNext'});
+}
+function selFile(id, name){
+  document.getElementById('selFileId').value = id;
+  document.getElementById('selFileName').textContent = name;
+  document.getElementById('nhaySelFileId').value = id;
+  document.getElementById('nhaySelFileName').textContent = name;
+  document.getElementById('pollSelFileId').value = id;
+  document.getElementById('pollSelFileName').textContent = name;
+  renderFiles();
+  renderFiles(null, {containerId:'nhayFileList', searchId:'nhayFileSearch', infoId:'nhayFileInfo', selIdInput:'nhaySelFileId', selNameId:'nhaySelFileName', pgLabelId:'nhayPgLabel', pgPrevId:'nhayPgPrev', pgNextId:'nhayPgNext'});
+  renderFiles(null, {containerId:'pollFileList', searchId:'pollFileSearch', infoId:'pollFileInfo', selIdInput:'pollSelFileId', selNameId:'pollSelFileName', pgLabelId:'pollPgLabel', pgPrevId:'pollPgPrev', pgNextId:'pollPgNext'});
+}
+async function uploadFile(el){
+  const file = el.files[0];
+  if(!file) return;
+  if(!file.name.endsWith('.txt')) return toast('Chỉ chấp nhận file .txt', true);
+  if(file.size > 2*1024*1024) return toast('File tối đa 2MB', true);
+  toast('Đang tải lên...');
+  const fd = new FormData(); fd.append('file', file);
+  try{
+    const r = await api('/user/fb/files/upload','POST',fd);
+    const d = await r.json();
+    if(r.ok){ toast('📤 Upload thành công!'); el.value=''; loadFiles(); }
+    else toast(d.detail||'Lỗi upload', true);
+  }catch(e){ toast('Lỗi kết nối', true); }
+}
+async function delFile(id, e){
+  e.stopPropagation();
+  if(!confirm('Xoá file này?')) return;
+  try{
+    const r = await api(`/user/fb/files/${id}`,'DELETE');
+    if(r.ok){
+      toast('Đã xoá file');
+      if(document.getElementById('selFileId').value==id){
+        document.getElementById('selFileId').value='';
+        document.getElementById('selFileName').textContent='Chưa chọn file';
+      }
+      loadFiles();
+    }
+  }catch(e){}
+}
+// ──── TASKS ──────────────────────────────────
+async function startTask(){
+  const sInputs = Array.from(document.querySelectorAll('input[name="selected_cookies"]:checked'));
+  if(sInputs.length === 0) return toast('Chọn ít nhất 1 tài khoản FB (hoặc 1 file Batch) trước!', true);
+  const cookie = sInputs.map(el => el.value).join('\n');
+  const idbox = document.getElementById('idBox').value.trim();
+  const delay = parseInt(document.getElementById('delay').value)||3;
+  if(!idbox) return toast('Nhập ID Box đích đi!', true);
+  const fd = new FormData();
+  fd.append('cookie', cookie);
+  fd.append('idbox', idbox);
+  fd.append('delay', delay);
+  fd.append('mode', mode);
+  if(mode==='text'){
+    const txt = document.getElementById('textContent').value.trim();
+    if(!txt) return toast('Nhập nội dung cần gửi!', true);
+    if(txt.length>500) return toast('Nội dung tối đa 500 ký tự!', true);
+    fd.append('content', txt);
+  } else if(mode==='file'){
+    const fid = document.getElementById('selFileId').value;
+    if(!fid) return toast('Chọn file trước đã!', true);
+    fd.append('file_id', fid);
+  } else if(mode==='codelag'){
+    const cl = document.getElementById('codelagContent').value.trim();
+    if(cl) fd.append('content', cl);
+  } else if(mode==='treo_nen'){
+    // Treo nền không cần nội dung thêm
+  } else if(mode==='nhay_name'){
+    const list = document.getElementById('nhayNameContent').value.trim();
+    const fileId = document.getElementById('nhaySelFileId').value || document.getElementById('selFileId').value;
+    if(fileId){
+      fd.append('file_id', fileId);
+    } else {
+      if(!list) return toast('Nhập danh sách tên hoặc chọn file trước đã!', true);
+      fd.append('content', list);
+    }
+  } else if(mode==='share_contact'){
+    const contactId = document.getElementById('shareContactId').value.trim();
+    const textMsg = document.getElementById('shareContactText').value.trim();
+    if(!contactId) return toast('Vui lòng nhập UID Contact cần chia sẻ!', true);
+    // Combine them with a pipe separator since our backend expects it
+    fd.append('content', contactId + (textMsg ? '|' + textMsg : ''));
+  } else if(mode==='nhay_poll'){
+    const list = document.getElementById('nhayPollContent').value.trim();
+    const fileId = document.getElementById('pollSelFileId').value;
+    if(fileId){
+      fd.append('file_id', fileId);
+    } else {
+      if(!list) return toast('Nhập danh sách đáp án hoặc chọn file trước đã!', true);
+      fd.append('content', list);
+    }
+  } else if(mode==='nhay_tag'){
+    const uids = document.getElementById('nhayTagUids').value.trim();
+    const tagText = document.getElementById('nhayTagText').value.trim();
+    if(!uids) return toast('Nhập ít nhất 1 UID cần tag!', true);
+    if(!tagText) return toast('Nhập tên/nội dung cần tag!', true);
+    fd.append('content', uids + '|' + tagText);
+  }
+  const btn = document.getElementById('startBtn');
+  btn.innerHTML='<span class="spinner"></span> Đang kích hoạt...';
+  btn.disabled=true;
+  try{
+    const r = await api('/user/fb/start','POST',fd);
+    const d = await r.json();
+    if(r.ok){ toast('🚀 Task đã bắt đầu!'); loadTasks(); }
+    else { toast(d.detail||'Lỗi', true); loadAccounts(); }
+  }catch(e){ toast('Lỗi kết nối Server', true); }
+  finally{ btn.innerHTML='🚀 KHỞI TẠO TIẾN TRÌNH'; btn.disabled=false; }
+}
+async function stopTask(idbox, m){
+  if(!confirm(`Dừng task [${m}] → ${idbox}?`)) return;
+  const fd = new FormData(); fd.append('idbox',idbox); fd.append('mode',m);
+  try{
+    const r = await api('/user/fb/stop','POST',fd);
+    if(r.ok){ toast('⏹ Đã dừng task'); loadTasks(); }
+    else { const d=await r.json(); toast(d.detail||'Lỗi', true); }
+  }catch(e){}
+}
+async function loadTasks(){
+  try{
+    const r = await api('/user/fb/tasks');
+    if(!r.ok) return;
+    const tasks = await r.json();
+    const grid = document.getElementById('taskGrid');
+    document.getElementById('taskCount').textContent = `(${tasks.length} task)`;
+    document.getElementById('lastUpdate').textContent = 'Cập nhật: '+new Date().toLocaleTimeString('vi-VN');
+    if(!tasks.length){
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="ico">💤</div><div>Không có task nào đang chạy</div><div style="font-size:12px;margin-top:6px">Tạo task ở cột bên trái</div></div>`;
+      return;
+    }
+    const modeColors = {text:'rgba(59,130,246,.2)',file:'rgba(168,85,247,.2)',codelag:'rgba(239,68,68,.2)',share_contact:'rgba(34,197,94,.2)',nhay_poll:'rgba(59,130,246,.2)',nhay_tag:'rgba(239,68,68,.2)'};
+    const modeTC = {text:'#60a5fa',file:'#c084fc',codelag:'#f87171',share_contact:'#22c55e',nhay_poll:'#3b82f6',nhay_tag:'#ef4444'};
+    grid.innerHTML = tasks.map(t => {
+      const dispName = t.fb_name || t.fb_uid || '—';
+      return `
+        <div class="task-row">
+          <div class="task-main">
+            <div class="task-entry">
+              <span class="lbl">ACCOUNT</span>
+              <span class="val">${dispName}</span>
+            </div>
+            <div class="task-entry">
+              <span class="lbl">BOX ID</span>
+              <span class="val">${t.idbox}</span>
+            </div>
+            <div class="task-entry">
+              <span class="lbl">MODE</span>
+              <span class="val" style="color:var(--p)">${t.mode.toUpperCase()}</span>
+            </div>
+            <div class="task-entry">
+              <span class="lbl">SENT / UPTIME</span>
+              <span class="val">${t.messages_sent} · ${fmtTime(t.uptime)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="task-badge">${t.status||'RUNNING'}</div>
+              <button class="btn danger sm" onclick="stopTask('${t.idbox}','${t.mode}')" style="padding:6px 12px;border-radius:8px">Stop</button>
+            </div>
+          </div>
+          ${t.last_error?`<div style="position:absolute;bottom:0;left:0;right:0;padding:2px 10px;font-size:9px;color:var(--danger);background:rgba(239,68,68,0.05);text-align:center;border-radius:0 0 12px 12px">⚠️ ${t.last_error}</div>`:''}
+        </div>
+      `;
+    }).join('');
+  }catch(e){}
+}
+  // Basic Security
+  (function() {
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || (e.ctrlKey && [85, 83].includes(e.keyCode))) {
+        e.preventDefault();
+      }
+    });
+  })();
+  let tasksFetching = false;
+  let taskAutoInterval = 4000;
+  let taskAutoHandle = null;
+  async function fetchTasksLoop() {
+    if (!tasksFetching && (!document.hidden || taskAutoInterval >= 15000)) {
+      tasksFetching = true;
+      try { await loadTasks(); } catch(e) {}
+      tasksFetching = false;
+    }
+    taskAutoHandle = setTimeout(fetchTasksLoop, taskAutoInterval);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !tasksFetching) loadTasks();
+  });
+  initUser();
+  // Load accounts and batches in parallel to reduce initial load time
+  Promise.all([loadAccounts(), loadBatches()]).then(() => {
+    renderCookieSelect();
+  });
+  fetchTasksLoop();
+</script>
+<script src="/static/js/sidebar.js?v=7"></script>
+</body>
+</html>

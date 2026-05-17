@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+
+  <script src="/static/js/security.js?v=5"></script>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <meta name="robots" content="noindex, nofollow" />
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <meta name="referrer" content="no-referrer" />
+
+  <title>Đăng nhập • Minato Tool🐮</title>
+
+  <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+
+    :root {
+
+      --bg: #05070c;
+
+      --card: #0e1218;
+
+      --border: rgba(255,255,255,0.07);
+
+      --accent: #7c5cff;
+
+      --accent2: #00d4aa;
+
+      --text: #e8eef5;
+
+      --muted: #7a8a9a;
+
+      --danger: #ef4444;
+
+      --success: #22c55e;
+
+      --radius: 16px;
+
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+
+      font-family: 'Inter', system-ui, sans-serif;
+
+      background: var(--bg);
+
+      color: var(--text);
+
+      min-height: 100vh;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 20px;
+
+      -webkit-font-smoothing: antialiased;
+
+      overflow: hidden;
+
+    }
+
+    /* Animated background blobs */
+
+    .bg-blobs {
+
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+
+    }
+
+    .blob {
+
+      position: absolute;
+
+      border-radius: 50%;
+
+      filter: blur(100px);
+
+      opacity: 0.08;
+
+      animation: floatBlob 12s ease-in-out infinite;
+
+    }
+
+    .blob-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -100px; animation-delay: 0s; }
+
+    .blob-2 { width: 500px; height: 500px; background: var(--accent2); bottom: -200px; right: -100px; animation-delay: -4s; }
+
+    .blob-3 { width: 400px; height: 400px; background: #3b82f6; top: 50%; left: 50%; animation-delay: -8s; }
+
+    @keyframes floatBlob {
+
+      0%, 100% { transform: translate(0, 0) scale(1); }
+
+      33% { transform: translate(30px, -40px) scale(1.05); }
+
+      66% { transform: translate(-20px, 25px) scale(0.95); }
+
+    }
+
+    .wrapper {
+
+      position: relative; z-index: 1;
+
+      width: 100%; max-width: 420px;
+
+    }
+
+    /* Logo / Brand */
+
+    .brand {
+
+      text-align: center;
+
+      margin-bottom: 32px;
+
+    }
+
+    .logo-icon {
+
+      width: 64px; height: 64px;
+
+      background: linear-gradient(135deg, var(--accent), #4b6bff);
+
+      border-radius: 20px;
+
+      display: inline-grid; place-items: center;
+
+      font-size: 28px;
+
+      box-shadow: 0 8px 32px rgba(124,92,255,0.35);
+
+      margin-bottom: 14px;
+
+      animation: logoPulse 3s ease-in-out infinite;
+
+    }
+
+    @keyframes logoPulse {
+
+      0%, 100% { box-shadow: 0 8px 32px rgba(124,92,255,0.35); }
+
+      50% { box-shadow: 0 8px 48px rgba(124,92,255,0.55); }
+
+    }
+
+    .brand h1 { font-size: 22px; font-weight: 800; color: #fff; }
+
+    .brand p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+    /* Card */
+
+    .auth-card {
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      border-radius: var(--radius);
+
+      padding: 32px;
+
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.03);
+
+    }
+
+    /* Tabs */
+
+    .tabs {
+
+      display: flex;
+
+      background: rgba(255,255,255,0.03);
+
+      border-radius: 10px;
+
+      padding: 4px;
+
+      margin-bottom: 28px;
+
+      gap: 4px;
+
+    }
+
+    .tab-btn {
+
+      flex: 1;
+
+      padding: 10px;
+
+      border: none;
+
+      background: transparent;
+
+      color: var(--muted);
+
+      font-family: inherit;
+
+      font-size: 14px;
+
+      font-weight: 600;
+
+      border-radius: 8px;
+
+      cursor: pointer;
+
+      transition: all 0.2s;
+
+    }
+
+    .tab-btn.active {
+
+      background: linear-gradient(135deg, var(--accent), #5c72ff);
+
+      color: #fff;
+
+      box-shadow: 0 4px 16px rgba(124,92,255,0.3);
+
+    }
+
+    /* Form */
+
+    .form { display: none; flex-direction: column; gap: 16px; }
+
+    .form.active { display: flex; }
+
+    label {
+
+      display: block;
+
+      font-size: 12px;
+
+      font-weight: 600;
+
+      color: var(--muted);
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.5px;
+
+      margin-bottom: 6px;
+
+    }
+
+    .input-wrap {
+
+      position: relative;
+
+    }
+
+    .input-icon {
+
+      position: absolute;
+
+      left: 14px; top: 50%;
+
+      transform: translateY(-50%);
+
+      font-size: 16px;
+
+      pointer-events: none;
+
+      opacity: 0.5;
+
+    }
+
+    input[type="text"], input[type="password"] {
+
+      width: 100%;
+
+      padding: 12px 14px 12px 40px;
+
+      background: rgba(255,255,255,0.04);
+
+      border: 1px solid var(--border);
+
+      border-radius: 10px;
+
+      color: var(--text);
+
+      font-family: inherit;
+
+      font-size: 14px;
+
+      transition: all 0.2s;
+
+    }
+
+    input:focus {
+
+      outline: none;
+
+      border-color: var(--accent);
+
+      background: rgba(124,92,255,0.06);
+
+      box-shadow: 0 0 0 3px rgba(124,92,255,0.12);
+
+    }
+
+    input.error { border-color: var(--danger); }
+
+    .field-error {
+
+      font-size: 12px; color: var(--danger); margin-top: 4px;
+
+      display: none;
+
+    }
+
+    .field-error.show { display: block; }
+
+    /* Submit btn */
+
+    .btn-submit {
+
+      width: 100%;
+
+      padding: 13px;
+
+      background: linear-gradient(135deg, var(--accent) 0%, #5c72ff 100%);
+
+      color: #fff;
+
+      border: none;
+
+      border-radius: 10px;
+
+      font-family: inherit;
+
+      font-size: 15px;
+
+      font-weight: 700;
+
+      cursor: pointer;
+
+      transition: all 0.2s;
+
+      box-shadow: 0 6px 24px rgba(124,92,255,0.3);
+
+      position: relative;
+
+      overflow: hidden;
+
+      margin-top: 4px;
+
+    }
+
+    .btn-submit::after {
+
+      content: '';
+
+      position: absolute;
+
+      inset: 0;
+
+      background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
+
+    }
+
+    .btn-submit:hover:not(:disabled) {
+
+      transform: translateY(-1px);
+
+      box-shadow: 0 10px 32px rgba(124,92,255,0.45);
+
+    }
+
+    .btn-submit:disabled {
+
+      opacity: 0.7; cursor: wait;
+
+    }
+
+    .spinner {
+
+      display: inline-block;
+
+      width: 16px; height: 16px;
+
+      border: 2px solid rgba(255,255,255,0.3);
+
+      border-top-color: #fff;
+
+      border-radius: 50%;
+
+      animation: spin 0.7s linear infinite;
+
+      vertical-align: middle;
+
+      margin-right: 6px;
+
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Alert message */
+
+    .alert {
+
+      padding: 12px 16px;
+
+      border-radius: 10px;
+
+      font-size: 13px;
+
+      font-weight: 500;
+
+      display: none;
+
+      align-items: center;
+
+      gap: 8px;
+
+    }
+
+    .alert.show { display: flex; }
+
+    .alert.error { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; }
+
+    .alert.success { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.25); color: #86efac; }
+
+    /* Divider */
+
+    .divider {
+
+      display: flex; align-items: center; gap: 12px;
+
+      color: var(--muted); font-size: 12px; margin: 4px 0;
+
+    }
+
+    .divider::before, .divider::after {
+
+      content: ''; flex: 1; height: 1px;
+
+      background: var(--border);
+
+    }
+
+    .footer-link {
+
+      text-align: center;
+
+      font-size: 12px;
+
+      color: var(--muted);
+
+      margin-top: 20px;
+
+    }
+
+    .footer-link a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .footer-link a:hover { text-decoration: underline; }
+
+    /* Tier badge preview */
+
+    .tier-preview {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      background: rgba(34,197,94,0.08);
+
+      border: 1px solid rgba(34,197,94,0.2);
+
+      border-radius: 10px;
+
+      padding: 10px 14px;
+
+      font-size: 13px;
+
+      color: #86efac;
+
+    }
+
+    .tier-preview .icon { font-size: 18px; }
+
+  </style>
+
+</head>
+
+<body>
+
+  <noscript>
+
+    <div id="noscript-gate" style="position:fixed;inset:0;background:#05070a;color:#fff;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-align:center;padding:20px;">
+
+      <h1 style="font-size:32px;margin-bottom:16px;">Vui lòng bật JavaScript</h1>
+
+      <p style="color:#9ca3af;max-width:400px;line-height:1.5;">Hệ thống yêu cầu JavaScript để hoạt động. Vui lòng kiểm tra lại trình duyệt và tải lại trang.</p>
+
+    </div>
+
+  </noscript>
+
+  <div class="bg-blobs">
+
+    <div class="blob blob-1"></div>
+
+    <div class="blob blob-2"></div>
+
+    <div class="blob blob-3"></div>
+
+  </div>
+
+  <div class="wrapper">
+
+    <div class="brand">
+
+      <div class="logo-icon">👽</div>
+
+      <h1>Minato Tool🐮</h1>
+
+      <p>Các Công Cụ Được Thiết Kế =)) dễ dàng sử dụng</p>
+
+    </div>
+
+    <div class="auth-card">
+
+      <div class="tabs">
+
+        <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">🔑 Đăng nhập</button>
+
+        <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">✨ Đăng ký</button>
+
+      </div>
+
+      <div class="form active" id="formLogin">
+
+        <div class="alert" id="loginAlert"></div>
+
+        <div>
+
+          <label>Tên đăng nhập</label>
+
+          <div class="input-wrap">
+
+            <span class="input-icon">👤</span>
+
+            <input type="text" id="loginUsername" placeholder="tên của bạn" autocomplete="username" />
+
+          </div>
+
+        </div>
+
+        <div>
+
+          <label>Mật khẩu</label>
+
+          <div class="input-wrap">
+
+            <span class="input-icon">🔒</span>
+
+            <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+
+          </div>
+
+        </div>
+
+        <button class="btn-submit" id="btnLogin" onclick="doLogin()">Đăng nhập →</button>
+
+      </div>
+
+      <div class="form" id="formRegister">
+
+        <div class="alert" id="registerAlert"></div>
+
+        <div class="tier-preview">
+
+          <span class="icon">🆓</span>
+
+          <div><strong>Tier Free</strong> — 5 tasks/ngày · Tối đa 2 tokens · Miễn phí hoàn toàn</div>
+
+        </div>
+
+        <div>
+
+          <label>Tên đăng nhập</label>
+
+          <div class="input-wrap">
+
+            <span class="input-icon">👤</span>
+
+            <input type="text" id="regUsername" placeholder="vd: minato123" autocomplete="username" />
+
+          </div>
+
+          <div class="field-error" id="errUsername"></div>
+
+        </div>
+
+        <div>
+
+          <label>Mật khẩu</label>
+
+          <div class="input-wrap">
+
+            <span class="input-icon">🔒</span>
+
+            <input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" />
+
+          </div>
+
+          <div class="field-error" id="errPassword"></div>
+
+        </div>
+
+        <div>
+
+          <label>Xác nhận mật khẩu</label>
+
+          <div class="input-wrap">
+
+            <span class="input-icon">✅</span>
+
+            <input type="password" id="regConfirm" placeholder="Nhập lại mật khẩu" autocomplete="new-password" />
+
+          </div>
+
+          <div class="field-error" id="errConfirm"></div>
+
+        </div>
+
+        <button class="btn-submit" id="btnRegister" onclick="doRegister()">Tạo tài khoản →</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const API = window.location.origin;
+
+    // Nếu đã login thì redirect về dashboard
+
+    const existingSession = localStorage.getItem('session_token');
+
+    if (existingSession) {
+
+      // Verify session
+
+      fetch(`${API}/auth/me`, {
+
+        headers: { 'X-Session-Token': existingSession }
+
+      }).then(r => {
+
+        if (r.ok) window.location.href = '/dashboard';
+
+        else localStorage.removeItem('session_token');
+
+      }).catch(() => {});
+
+    }
+
+    function switchTab(tab) {
+
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+
+      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+
+      document.getElementById('formLogin').classList.toggle('active', tab === 'login');
+
+      document.getElementById('formRegister').classList.toggle('active', tab === 'register');
+
+    }
+
+    function showAlert(id, msg, type = 'error') {
+
+      const el = document.getElementById(id);
+
+      el.textContent = (type === 'error' ? '⚠️ ' : '✅ ') + msg;
+
+      el.className = `alert show ${type}`;
+
+      setTimeout(() => el.classList.remove('show'), 4000);
+
+    }
+
+    function setLoading(btnId, loading) {
+
+      const btn = document.getElementById(btnId);
+
+      if (loading) {
+
+        btn.disabled = true;
+
+        btn.innerHTML = '<span class="spinner"></span>Đang xử lý...';
+
+      } else {
+
+        btn.disabled = false;
+
+        btn.innerHTML = btnId === 'btnLogin' ? 'Đăng nhập →' : 'Tạo tài khoản →';
+
+      }
+
+    }
+
+    async function doLogin() {
+
+      const username = document.getElementById('loginUsername').value.trim();
+
+      const password = document.getElementById('loginPassword').value;
+
+      if (!username || !password) {
+
+        showAlert('loginAlert', 'Vui lòng điền đầy đủ thông tin');
+
+        return;
+
+      }
+
+      setLoading('btnLogin', true);
+
+      try {
+
+        const res = await fetch(`${API}/auth/login`, {
+
+          method: 'POST',
+
+          headers: { 'Content-Type': 'application/json' },
+
+          body: JSON.stringify({ username, password })
+
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.detail || 'Đăng nhập thất bại');
+
+        localStorage.setItem('session_token', data.session_token);
+
+        localStorage.setItem('user_info', JSON.stringify(data.user));
+
+        showAlert('loginAlert', 'Đăng nhập thành công! Đang chuyển hướng...', 'success');
+
+        setTimeout(() => window.location.href = '/dashboard', 800);
+
+      } catch (e) {
+
+        showAlert('loginAlert', e.message);
+
+        setLoading('btnLogin', false);
+
+      }
+
+    }
+
+    async function doRegister() {
+
+      const username = document.getElementById('regUsername').value.trim();
+
+      const password = document.getElementById('regPassword').value;
+
+      const confirm = document.getElementById('regConfirm').value;
+
+      // Validate
+
+      let ok = true;
+
+      const setErr = (id, msg) => {
+
+        const el = document.getElementById(id);
+
+        if (msg) { el.textContent = msg; el.classList.add('show'); ok = false; }
+
+        else el.classList.remove('show');
+
+      };
+
+      setErr('errUsername', username.length < 3 ? 'Tối thiểu 3 ký tự' : '');
+
+      setErr('errPassword', password.length < 6 ? 'Tối thiểu 6 ký tự' : '');
+
+      setErr('errConfirm', password !== confirm ? 'Mật khẩu không khớp' : '');
+
+      if (!ok) return;
+
+      setLoading('btnRegister', true);
+
+      try {
+
+        const res = await fetch(`${API}/auth/register`, {
+
+          method: 'POST',
+
+          headers: { 'Content-Type': 'application/json' },
+
+          body: JSON.stringify({ username, password })
+
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.detail || 'Đăng ký thất bại');
+
+        localStorage.setItem('session_token', data.session_token);
+
+        localStorage.setItem('user_info', JSON.stringify(data.user));
+
+        showAlert('registerAlert', 'Tạo tài khoản thành công! Đang chuyển hướng...', 'success');
+
+        setTimeout(() => window.location.href = '/dashboard', 900);
+
+      } catch (e) {
+
+        showAlert('registerAlert', e.message);
+
+        setLoading('btnRegister', false);
+
+      }
+
+    }
+
+    // Enter key support
+
+    document.addEventListener('keypress', e => {
+
+      if (e.key !== 'Enter') return;
+
+      const loginActive = document.getElementById('formLogin').classList.contains('active');
+
+      if (loginActive) doLogin();
+
+      else doRegister();
+
+    });
+
+  </script>
+
+</body>
+
+</html>
